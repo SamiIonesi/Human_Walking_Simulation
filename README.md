@@ -10,9 +10,8 @@ din **stările 0-6** propuse în cursul C3. Unghiurile șoldului și genunchiulu
 **pendul inversat**. Un ritm generat în Python are tempoul egal cu viteza de mers, astfel încât fiecare
 pas cade pe o bătaie.
 
-**[Exploratorul interactiv](https://USERNAME.github.io/Project_Human_Walking/)**: parcurgi mersul
+**[Exploratorul interactiv](https://samiionesi.github.io/Human_Walking_Simulation/)**: parcurgi mersul
 cadru cu cadru, cu ambele picioare, și vezi toate calculele pentru fiecare stare.
-(Înlocuiește `USERNAME` cu numele tău de GitHub după ce activezi GitHub Pages, vezi mai jos.)
 
 ## Documentație
 
@@ -75,7 +74,7 @@ python tools/genereaza_figuri.py
 
 1. În repository: **Settings → Pages**.
 2. La **Source** se alege **Deploy from a branch**, ramura `main` și folderul `/docs`.
-3. După un minut, exploratorul este disponibil la `https://USERNAME.github.io/Project_Human_Walking/`.
+3. După un minut, exploratorul este disponibil la `https://samiionesi.github.io/Human_Walking_Simulation/`.
 
 GitHub Pages este gratuit pentru repository-urile publice. Local, exploratorul se deschide direct,
 cu dublu-clic pe `docs/index.html`.
