@@ -11,7 +11,7 @@ toba mare.
 ## 5.2 Generarea sunetului (`synth_track`)
 
 Sunetul nu vine dintr-un fișier audio; este calculat numeric, la 22 050 de eșantioane pe secundă. Pentru
-fiecare bătaie $k$, la momentul $t_k = k\,T$, se adună:
+fiecare bătaie $k$, la momentul $`t_k = k\,T`$, se adună:
 
 | Instrument | Când | Cum se obține |
 |---|---|---|

@@ -26,13 +26,13 @@ $y < 0$. Gamba este orientată la unghiul $\theta - \zeta$ față de verticală.
 Din unghiuri se obține poziția genunchiului și a gleznei. Un segment de lungime $u$, rotit cu $\theta$
 față de verticala în jos, se deplasează cu $u\sin\theta$ pe $x$ și cu $-u\cos\theta$ pe $y$:
 
-$$
+```math
 \text{genunchi} = \big(u\sin\theta,\ -u\cos\theta\big)
-$$
+```
 
-$$
+```math
 x = u\sin\theta + L\sin(\theta-\zeta), \qquad y = -u\cos\theta - L\cos(\theta-\zeta)
-$$
+```
 
 **Exemplu** ($\theta = 20°$, $\zeta = 35°$, deci gamba la $\theta - \zeta = -15°$):
 
@@ -50,7 +50,7 @@ $y = (u+L) - u\cos\theta - L\cos(\theta-\zeta)$: aceeași relație, deplasată p
 
 Jacobianul arată cât se mișcă glezna când unghiurile se modifică foarte puțin:
 
-$$
+```math
 \begin{bmatrix}\Delta x\\ \Delta y\end{bmatrix} = J \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix},
 \qquad
 J = \begin{bmatrix}
@@ -62,7 +62,7 @@ J = \begin{bmatrix}
 u\cos\theta + L\cos(\theta-\zeta) & -L\cos(\theta-\zeta)\\
 u\sin\theta + L\sin(\theta-\zeta) & -L\sin(\theta-\zeta)
 \end{bmatrix}
-$$
+```
 
 - **Coloana lui θ:** modificarea lui θ rotește tot piciorul în jurul șoldului, deci contribuie ambele
   segmente.
@@ -72,25 +72,25 @@ $$
 **Determinantul.** Cu $c_1 = \cos\theta$, $s_1 = \sin\theta$, $c_2 = \cos(\theta-\zeta)$,
 $s_2 = \sin(\theta-\zeta)$:
 
-$$
+```math
 \det J = (u c_1 + L c_2)(-L s_2) - (-L c_2)(u s_1 + L s_2)
 = uL\,(s_1 c_2 - c_1 s_2)
 = uL\,\sin\big(\theta - (\theta-\zeta)\big)
-$$
+```
 
-$$
+```math
 \boxed{\det J = u\,L\,\sin\zeta}
-$$
+```
 
 Termenii $L^2 c_2 s_2$ se anulează reciproc, iar paranteza este formula lui $\sin(A - B)$.
 
 **Exemplu** ($\theta = 20°$, $\zeta = 35°$):
 
-$$
+```math
 J = \begin{bmatrix} 0{,}838 & -0{,}415\\ 0{,}043 & 0{,}111 \end{bmatrix},
 \qquad
 \det J = 0{,}45 \cdot 0{,}43 \cdot \sin 35° = 0{,}1110\ \text{m}^2
-$$
+```
 
 **Singularitatea.** Când $\zeta = 0$ (picior drept), $\det J = 0$ și $J$ nu are inversă. Fizic, un
 picior întins nu își mai poate îndepărta glezna de șold în nicio direcție.
@@ -103,8 +103,8 @@ Problema inversă: se cunoaște ținta gleznei $\mathbf{p}^*$ (față de șold) 
 $\zeta$. Programul folosește o metodă incrementală, **pornind de la unghiurile cadrului
 anterior**:
 
-**Pasul A: ținta trebuie să poată fi atinsă.** Dacă $|\mathbf{p}^*| > 0{,}9995\,(u+L)$, ținta este
-adusă pe cercul de rază $0{,}9995\,(u+L)$, în aceeași direcție.
+**Pasul A: ținta trebuie să poată fi atinsă.** Dacă $`|\mathbf{p}^*| > 0{,}9995\,(u+L)`$, ținta este
+adusă pe cercul de rază $`0{,}9995\,(u+L)`$, în aceeași direcție.
 
 **Pasul B: corecții repetate** (cel mult 40):
 1. Eroarea: $\mathbf{e} = \mathbf{p}^* - \mathrm{fk}(\theta,\zeta)$. Dacă $|\mathbf{e}| < 10^{-5}$ m
@@ -116,17 +116,19 @@ adusă pe cercul de rază $0{,}9995\,(u+L)$, în aceeași direcție.
    - $\Delta\theta = \Delta\zeta / 2$, ca glezna să rămână sub șold;
    - apoi piciorul se rotește spre țintă cu diferența dintre direcția țintei și direcția gleznei.
 3. **Altfel:** se rezolvă sistemul liniar
-   $$J \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = \mathbf{e}
+   ```math
+J \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = \mathbf{e}
    \quad\Longleftrightarrow\quad
-   \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = J^{-1}\mathbf{e}$$
+   \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = J^{-1}\mathbf{e}
+```
    Dacă $\sqrt{\Delta\theta^2 + \Delta\zeta^2} > 0{,}15$ rad, corecția se micșorează la 0,15 rad.
    Apoi $\theta \leftarrow \theta + \Delta\theta$ și $\zeta \leftarrow \max(\zeta + \Delta\zeta,\ 0)$.
 
 $J$ este exact doar pentru mișcări mici, de aceea sunt necesari mai mulți pași. Pentru că fiecare cadru
 pornește de la soluția cadrului anterior, aflată foarte aproape, de obicei sunt suficienți 1-3 pași.
 
-**Exemplu: Starea 0.** Șoldul stă la $h_a + 0{,}99999\,(u+L)$ deasupra solului, iar glezna pe sol.
-Distanța de $0{,}99999\,(u+L)$ este redusă de Pasul A la $0{,}9995\,(u+L)$. Pentru a scurta piciorul cu
+**Exemplu: Starea 0.** Șoldul stă la $`h_a + 0{,}99999\,(u+L)`$ deasupra solului, iar glezna pe sol.
+Distanța de $`0{,}99999\,(u+L)`$ este redusă de Pasul A la $`0{,}9995\,(u+L)`$. Pentru a scurta piciorul cu
 atât, genunchiul se îndoaie la $\zeta = 2{,}86°$, iar $\theta = \zeta/2 = 1{,}40°$. Totul se face în
 zona singulară, cu incremente predeterminate (punctele roșii de pe graficul det J, la început). La
 sfârșit picioarele se îndreaptă prin Jacobian până la $\zeta \approx 3{,}6°$, chiar deasupra zonei
@@ -137,26 +139,26 @@ singulare.
 Talpa este un triunghi gleznă-călcâi-vârf. Pentru unghiul tălpii $\beta$ (pozitiv = călcâiul ridicat),
 punctele se rotesc în sensul acelor de ceasornic cu matricea
 
-$$
+```math
 R_{cw}(\beta) = \begin{bmatrix}\cos\beta & \sin\beta\\ -\sin\beta & \cos\beta\end{bmatrix},
 \qquad
 \text{călcâi} = \text{gleznă} + R_{cw}(\beta)\begin{bmatrix}-l_h\\ -h_a\end{bmatrix},
 \quad
 \text{vârf} = \text{gleznă} + R_{cw}(\beta)\begin{bmatrix}l_f\\ -h_a\end{bmatrix}
-$$
+```
 
 Când călcâiul se ridică, vârful rămâne pe sol în punctul $\mathbf{v}$, iar glezna se calculează invers:
-$\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T$ (folosit în stările 1 și 4).
+$`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în stările 1 și 4).
 
 ## 3.6 Trunchiul, capul și brațele (`body_points`)
 
 | Element | Formula |
 |---|---|
-| Înclinarea trunchiului | $\lambda = 5° + 0{,}6\,(y_{șold} - h_a - R)/R$ (puțin mai mult când șoldul e sus) |
-| Umărul | $\text{șold} + l_{trunchi}\,(\sin\lambda,\ \cos\lambda)$, cu $l_{trunchi} = 0{,}52$ m |
-| Capul | $\text{umăr} + (l_{gât} + r_{cap})\,(\sin 0{,}6\lambda,\ \cos 0{,}6\lambda)$ |
-| Unghiul brațului | $\psi = -0{,}8\,\theta_{același\ picior} + 0{,}5 \cdot 5°$ (brațul se balansează opus piciorului) |
-| Cotul | $\text{umăr} + l_{braț}\,(\sin\psi,\ -\cos\psi)$, cu $l_{braț} = 0{,}30$ m |
-| Mâna | $\text{cot} + l_{antebraț}\,(\sin\phi,\ -\cos\phi)$, cu $\phi = \psi + 18° + 0{,}6\max(\psi, 0)$ și $l_{antebraț} = 0{,}27$ m |
+| Înclinarea trunchiului | $`\lambda = 5° + 0{,}6\,(y_{șold} - h_a - R)/R`$ (puțin mai mult când șoldul e sus) |
+| Umărul | $`\text{șold} + l_{trunchi}\,(\sin\lambda,\ \cos\lambda)`$, cu $l_{trunchi} = 0{,}52$ m |
+| Capul | $`\text{umăr} + (l_{gât} + r_{cap})\,(\sin 0{,}6\lambda,\ \cos 0{,}6\lambda)`$ |
+| Unghiul brațului | $`\psi = -0{,}8\,\theta_{același\ picior} + 0{,}5 \cdot 5°`$ (brațul se balansează opus piciorului) |
+| Cotul | $`\text{umăr} + l_{braț}\,(\sin\psi,\ -\cos\psi)`$, cu $l_{braț} = 0{,}30$ m |
+| Mâna | $`\text{cot} + l_{antebraț}\,(\sin\phi,\ -\cos\phi)`$, cu $\phi = \psi + 18° + 0{,}6\max(\psi, 0)$ și $l_{antebraț} = 0{,}27$ m |
 
 [← Structura codului](02_Structura_cod.md) · [Următorul: Stările 0-6 →](04_Stari_0-6.md)

@@ -29,7 +29,7 @@ Se calculează o singură dată, la începutul funcției `build_gait()`:
 | Durata unui pas (= o bătaie) | $T = 60 / \text{bpm}$ | 0,600 s |
 | Lungimea pasului | $S$ (distanța dintre glezne la contactul călcâiului) | 0,600 m |
 | Distanța șold-gleznă a piciorului de sprijin (genunchi îndoit 14°) | $R = \sqrt{u^2 + L^2 + 2uL\cos 14°}$ | 0,8734 m |
-| Picior drept | $R_s = 0{,}99999\,(u+L)$ | 0,8800 m |
+| Picior drept | $`R_s = 0{,}99999\,(u+L)`$ | 0,8800 m |
 | Distanța maximă a piciorului în balans (genunchi la 6°) | $R_{sw} = \sqrt{u^2 + L^2 + 2uL\cos 6°}$ | 0,8788 m |
 | Unghiul maxim al piciorului de sprijin | $\alpha_m = \arcsin\big(\tfrac{S/2}{R}\big)$ | 0,3506 rad = 20,09° |
 | Partea din pas cu ridicarea călcâiului | $\tau_h$ | 0,18 |
@@ -72,7 +72,7 @@ muzicii.
 **Ce se dă:** ambele glezne pe sol, la $(0,\ h_a)$; șoldul deasupra lor, la înălțimea $h_a + R_s$.
 
 **Calcul:** ținta fiecărei glezne față de șold este $(0,\ -R_s)$, adică un picior complet întins.
-Cinematica inversă o aduce întâi pe cercul de atingere $0{,}9995\,(u+L)$ (Pasul A din 3.4), apoi
+Cinematica inversă o aduce întâi pe cercul de atingere $`0{,}9995\,(u+L)`$ (Pasul A din 3.4), apoi
 îndoaie genunchiul cât să scurteze piciorul exact atât:
 
 | Mărime | Valoare |
@@ -89,31 +89,31 @@ Aceasta este singularitatea modelului: piciorul aproape drept nu poate folosi $J
 În timpul unui pas, piciorul de sprijin stă cu glezna fixă în punctul $a$ (pe $x$), iar șoldul se mișcă pe
 un arc de cerc în jurul ei:
 
-$$
+```math
 \text{șold} = \big(a + r\sin\alpha,\ \ h_a + r\cos\alpha\big)
-$$
+```
 
 unde $\alpha$ este unghiul piciorului de sprijin față de verticală (negativ = șoldul în spatele gleznei),
 iar $r = R$ în pașii din mijloc.
 
 **Pașii din mijloc: dinamica pendulului.** Corpul este un pendul inversat de lungime $R$:
 
-$$
+```math
 \ddot\alpha = \frac{g}{R}\sin\alpha, \qquad \alpha(0) = -\alpha_m, \qquad \alpha(T) = +\alpha_m
-$$
+```
 
 Ecuația se integrează numeric cu **pas de 1 ms** (Euler semi-implicit):
 
-$$
+```math
 \omega_{k+1} = \omega_k + \frac{g}{R}\sin\alpha_k\,\Delta t, \qquad \alpha_{k+1} = \alpha_k + \omega_{k+1}\,\Delta t
-$$
+```
 
 Viteza unghiulară inițială $\omega_0$ nu se cunoaște. Din conservarea energiei,
 $\omega^2 = \omega_0^2 - \frac{2g}{R}(\cos\alpha - \cos\alpha_m)$, iar pendulul trece de vârf doar dacă
 
-$$
+```math
 \omega_0 > \omega_{crit} = \sqrt{\frac{2g}{R}\,(1 - \cos\alpha_m)} = 1{,}169\ \text{rad/s}
-$$
+```
 
 Funcția `pendulum_alpha()` caută prin **bisecție** (50 de iterații) valoarea $\omega_0$ pentru care
 pendulul ajunge de la $-\alpha_m$ la $+\alpha_m$ în exact $T = 0{,}6$ s. Rezultatul:
@@ -140,14 +140,14 @@ rotindu-se în jurul vârfului, care rămâne pe sol.
 
 **Calculul gleznei drepte** ($0 \le \tau \le 0{,}18$):
 
-$$
+```math
 \beta = \beta_0 \cdot \text{smooth}\!\left(\frac{\tau}{\tau_h}\right), \qquad \beta_0 = 25°,
 \qquad \text{smooth}(s) = s^3(10 - 15s + 6s^2)
-$$
+```
 
-$$
+```math
 \mathbf{v} = (b + l_f,\ 0), \qquad \text{gleznă} = \mathbf{v} - R_{cw}(\beta)\begin{bmatrix} l_f\\ -h_a\end{bmatrix}
-$$
+```
 
 Funcția „smooth” pornește și se oprește lin (viteză și accelerație zero la capete). Dacă șoldul se
 îndepărtează prea repede și distanța șold-gleznă ar depăși $R_{sw}$, talpa se rotește suplimentar cu câte
@@ -161,7 +161,7 @@ Funcția „smooth” pornește și se oprește lin (viteză și accelerație ze
 | Șoldul | $(1{,}2 + 0{,}8734\sin(-15{,}2°),\ 0{,}08 + 0{,}8734\cos(-15{,}2°))$ | (0,971; 0,923) m |
 | Unghiul tălpii | $25° \cdot \text{smooth}(0{,}10/0{,}18) = 25° \cdot 0{,}603$ | $\beta = 15{,}1°$ |
 | Vârful | $(0{,}6 + 0{,}15,\ 0)$ | (0,750; 0) m |
-| Glezna dreaptă | $\mathbf{v} - R_{cw}(15{,}1°)\,[0{,}15;\ -0{,}08]$ | (0,626; 0,116) m |
+| Glezna dreaptă | $`\mathbf{v} - R_{cw}(15{,}1°)\,[0{,}15;\ -0{,}08]`$ | (0,626; 0,116) m |
 | Cinematica inversă, dreptul | ținta față de șold: (−0,345; −0,807) | $\theta_R = -18{,}9°$, $\zeta_R = 8{,}7°$, $\det J = 0{,}029$ |
 | Cinematica inversă, stângul | glezna fixă la (1,2; 0,08) | $\theta_L = 22{,}0°$, $\zeta_L = 14{,}0°$, $\det J = 0{,}047$ |
 
@@ -175,18 +175,18 @@ piciorul drept se duce înainte pe un arc, de la poziția de la sfârșitul Stă
 
 **Calculul gleznei drepte** ($0{,}18 \le \tau < 1$), cu progresul arcului $\sigma = (\tau - \tau_h)/(1 - \tau_h)$:
 
-$$
+```math
 x = P_{1x} + (x_{țintă} - P_{1x})\cdot \text{hermite}(\sigma,\ 1{,}6)
-$$
+```
 
-$$
+```math
 y = P_{1y} + (h_a - P_{1y})\cdot \text{smooth}(\sigma) + h\,\sin^{1{,}5}(\pi\sigma), \qquad h = 0{,}07\ \text{m}
-$$
+```
 
-$$
+```math
 \text{hermite}(s, v_0) = v_0\,(s^3 - 2s^2 + s) + (3s^2 - 2s^3), \qquad
 \beta = \beta_1\,\big(1 - \text{smooth}(\sigma)\big) - 12°\,\sin^2(\pi\sigma)\,\sigma
-$$
+```
 
 - `hermite` pornește cu panta 1,6 (piciorul are deja viteză după desprindere) și ajunge cu panta 0
   (aterizare lină).
@@ -217,10 +217,10 @@ aterizează la $x = 1{,}8$ m. Se folosesc aceleași formule ca în Starea 2 (σ 
 **corecție de accesibilitate**: dacă glezna ar fi mai departe de șold decât $R_{sw}$, se mută pe orizontală
 până la distanța $R_{sw}$:
 
-$$
+```math
 \text{dacă } |\text{gleznă} - \text{șold}| > R_{sw}: \quad
 x_{gleznă} = x_{șold} + \text{sign}(\Delta x)\sqrt{R_{sw}^2 - \Delta y^2}
-$$
+```
 
 **Exemplu: cadrul 117** ($t$ = 2,34 s, $\tau$ = 0,90):
 
@@ -258,18 +258,18 @@ Valorile sunt identice cu cele din stările 1-3: mersul este perfect simetric.
 **Primul pas** pornește din repaus (Starea 0), deci nu poate folosi pendulul cu viteza $\omega_0$. Se
 folosește o lege pătratică:
 
-$$
+```math
 \alpha = \alpha_m\,\tau^2, \qquad r = R + (R_s - R)\big(1 - \text{smooth}(\tau/0{,}4)\big)
-$$
+```
 
 Corpul pornește cu viteza zero și accelerează, iar picioarele trec de la drepte ($R_s$) la ușor îndoite
 ($R$) în primele 40 % din pas. Piciorul drept face un pas de la 0 la $S$ = 0,6 m.
 
 **Ultimul pas** aduce picioarele unul lângă altul:
 
-$$
+```math
 \alpha = -\alpha_m\,(1 - \tau)^2, \qquad r = R + (R_s - R)\,\text{smooth}\big((\tau - 0{,}55)/0{,}45\big)
-$$
+```
 
 Corpul încetinește până la oprire deasupra piciorului de sprijin, iar picioarele se întind la loc.
 Urmează Starea 0 finală.
