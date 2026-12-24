@@ -43,8 +43,8 @@ $$
 | gleznă $x$ | $0{,}154 + 0{,}43 \cdot \sin(-15°) = 0{,}154 - 0{,}111$ | 0,043 m |
 | gleznă $y$ | $-0{,}423 - 0{,}43 \cdot \cos(-15°) = -0{,}423 - 0{,}415$ | −0,838 m |
 
-În notițele de laborator șoldul este la înălțimea $u + L$, de aceea acolo apare
-$y = (u+L) - u\cos\theta - L\cos(\theta-\zeta)$. Formula este aceeași, deplasată pe verticală.
+Dacă originea se pune pe sol, sub șold (șoldul la înălțimea $u + L$), formula devine
+$y = (u+L) - u\cos\theta - L\cos(\theta-\zeta)$: aceeași relație, deplasată pe verticală.
 
 ## 3.3 Jacobianul (`jacobian`, `det_jacobian`)
 
@@ -100,7 +100,7 @@ picior întins nu își mai poate îndepărta glezna de șold în nicio direcți
 ## 3.4 Cinematica inversă (`ik_track`)
 
 Problema inversă: se cunoaște ținta gleznei $\mathbf{p}^*$ (față de șold) și se caută $\theta$ și
-$\zeta$. Programul folosește metoda incrementală din curs, **pornind de la unghiurile cadrului
+$\zeta$. Programul folosește o metodă incrementală, **pornind de la unghiurile cadrului
 anterior**:
 
 **Pasul A: ținta trebuie să poată fi atinsă.** Dacă $|\mathbf{p}^*| > 0{,}9995\,(u+L)$, ținta este

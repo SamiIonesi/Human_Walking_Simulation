@@ -2,13 +2,12 @@
 
 [← Înapoi la README](../README.md) · [Următorul: Structura codului →](02_Structura_cod.md)
 
-## Ce cere cursul
+## Scopul proiectului
 
-Cursul C3 al disciplinei *Controlul mișcării biomecanice* propune ca proiect **animarea mersului uman pe
-o suprafață plană**, folosind în principal **modelul cinematic invers** și câteva calcule de dinamică
-(slide-urile 35-57). Mersul este împărțit în stări:
+Scopul este **animarea mersului uman pe o suprafață plană**, folosind în principal **modelul cinematic
+invers** și câteva calcule de dinamică. Mersul este împărțit în stări:
 
-| Stare | Descriere (C3) |
+| Stare | Descriere |
 |---|---|
 | 0 | Stă pe ambele picioare |
 | 1 | Ridicarea piciorului drept |
@@ -18,20 +17,20 @@ o suprafață plană**, folosind în principal **modelul cinematic invers** și 
 | 5 | Înclinare către înainte; revenirea pe sol a piciorului stâng |
 | 6 | Mișcarea către înainte a piciorului drept |
 
-Elementele matematice cerute sunt:
+Elementele matematice folosite sunt:
 - cinematica inversă cu Jacobianul, $[\Delta\theta,\ \Delta\zeta]^T = J^{-1}[\Delta x,\ \Delta y]^T$;
 - evitarea singularităților: când $\sin\zeta = 0$, $J^{-1}$ nu există și se folosesc valori
   predeterminate pentru $\Delta\theta$ și $\Delta\zeta$;
-- în Starea 2, vârful piciorului de sprijin este pivotul unui **pendul inversat**, cu o lege de forma
-  $\alpha = A_2 t^2 + A_1 t + A_0$ sau prin integrare numerică (pas de 1 ms);
-- după animarea picioarelor se adaugă trunchiul, capul și brațele.
+- glezna piciorului de sprijin este pivotul unui **pendul inversat**, descris printr-o lege polinomială
+  în timp sau prin integrare numerică (pas de 1 ms);
+- peste picioare se adaugă trunchiul, capul și brațele.
 
 ## Ce face proiectul
 
 1. **Construiește tot mersul înainte de animație**, cadru cu cadru (50 de cadre pe secundă), trecând prin
    stările 0-6 pentru un număr ales de pași (`gait.py`).
 2. **Calculează unghiurile picioarelor prin cinematică inversă** cu Jacobianul, pornind la fiecare cadru
-   de la unghiurile cadrului anterior, cu metoda din curs pentru singularități (`kinematics.py`).
+   de la unghiurile cadrului anterior, cu tratarea separată a singularităților (`kinematics.py`).
 3. **Mișcă șoldul ca un pendul inversat**:
    - primul pas: legea pătratică $\alpha = \alpha_m \tau^2$;
    - pașii din mijloc: ecuația $\ddot\alpha = (g/R)\sin\alpha$, integrată cu pas de 1 ms;
@@ -53,7 +52,7 @@ Elementele matematice cerute sunt:
 - Ambele picioare sunt atașate în același punct (șoldul), iar piciorul stâng este desenat în spatele
   celui drept.
 
-## Ce aduce în plus față de cerințe
+## Funcții suplimentare
 
 | Element | Unde |
 |---|---|

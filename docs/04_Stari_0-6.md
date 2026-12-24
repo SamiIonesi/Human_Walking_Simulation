@@ -60,9 +60,9 @@ Cadrele sunt alese după **timpul global** $t_i = i/50$ s (funcția `frame_times
 cadre pe segment. Așa nu apare nicio deriva, iar fiecare contact al călcâiului cade exact pe o bătaie a
 muzicii.
 
-> **Adaptare față de C3.** În curs, stările descriu un mers „pas cu pas”, cu opriri. Aici mersul este
+> **Mers continuu.** Stările pot descrie și un mers „pas cu pas”, cu opriri. Aici mersul este
 > continuu: piciorul care aterizează în Starea 3 devine piciorul de sprijin în Starea 4. Ordinea și
-> sensul stărilor rămân cele din curs: ridicare, balans cu înclinarea corpului, aterizare, apoi oglinda
+> sensul stărilor rămân aceleași: ridicare, balans cu înclinarea corpului, aterizare, apoi oglinda
 > pentru celălalt picior.
 
 ## 4.3 Starea 0: stă în picioare
@@ -82,7 +82,7 @@ Cinematica inversă o aduce întâi pe cercul de atingere $0{,}9995\,(u+L)$ (Pas
 | $\det J = uL\sin\zeta$ | 0,0097 m² |
 | metoda | **incremente predeterminate** ($\vert\sin\zeta\vert = 0{,}05 < 0{,}06$) |
 
-Aceasta este singularitatea din curs: piciorul aproape drept nu poate folosi $J^{-1}$.
+Aceasta este singularitatea modelului: piciorul aproape drept nu poate folosi $J^{-1}$.
 
 ## 4.4 Șoldul: pendulul inversat (stările 1-6)
 
@@ -102,7 +102,7 @@ $$
 \ddot\alpha = \frac{g}{R}\sin\alpha, \qquad \alpha(0) = -\alpha_m, \qquad \alpha(T) = +\alpha_m
 $$
 
-Ecuația se integrează numeric cu **pas de 1 ms** (Euler semi-implicit, ca în C3):
+Ecuația se integrează numeric cu **pas de 1 ms** (Euler semi-implicit):
 
 $$
 \omega_{k+1} = \omega_k + \frac{g}{R}\sin\alpha_k\,\Delta t, \qquad \alpha_{k+1} = \alpha_k + \omega_{k+1}\,\Delta t
@@ -256,7 +256,7 @@ Valorile sunt identice cu cele din stările 1-3: mersul este perfect simetric.
 ## 4.9 Primul și ultimul pas
 
 **Primul pas** pornește din repaus (Starea 0), deci nu poate folosi pendulul cu viteza $\omega_0$. Se
-folosește legea pătratică din C3:
+folosește o lege pătratică:
 
 $$
 \alpha = \alpha_m\,\tau^2, \qquad r = R + (R_s - R)\big(1 - \text{smooth}(\tau/0{,}4)\big)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exploratorul_mersului</title>
-<meta name="claude:search" content="Explorator interactiv în limba română pentru un model de mers uman cu două picioare: parcurgi mersul cadru cu cadru, sari la oricare dintre stările 0-6 și vezi calculele pentru pendulul inversat al șoldului, traiectoria piciorului în balans și cinematica inversă cu Jacobianul. Are un desen vectorial al omulețului, grafice ale unghiurilor și determinantului, și o secțiune care rulează algoritmul de cinematică inversă pas cu pas. Seamănă cu un material de curs de biomecanică sau robotică.">
+<meta name="claude:search" content="Explorator interactiv în limba română pentru un model de mers uman cu două picioare: parcurgi mersul cadru cu cadru, sari la oricare dintre stările 0-6 și vezi calculele pentru pendulul inversat al șoldului, traiectoria piciorului în balans și cinematica inversă cu Jacobianul. Are un desen vectorial al omulețului, grafice ale unghiurilor și determinantului, și o secțiune care rulează algoritmul de cinematică inversă pas cu pas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -129,7 +129,7 @@ table.log{border-collapse:collapse;width:100%;font-size:14px}table.log th,table.
 <p style="font-size:14px;color:var(--mut);margin-top:16px">Constantele, aceleași ca în cod: ε = <span id="cEps"></span>, Δζ predeterminat = <span id="cDz"></span> rad, corecția maximă = <span id="cMs"></span> rad, cel mult 40 de iterații, toleranța 0,01 mm.</p>
 </div></section>
 
-<footer class="band" style="font-size:14px;color:var(--mut)"><div class="wrap">Proiect „Controlul mișcării biomecanice”, TUIASI. Datele sunt generate din codul Python al proiectului; documentația completă se află în folderul <code>docs</code> al repository-ului.</div></footer>
+<footer class="band" style="font-size:14px;color:var(--mut)"><div class="wrap">Simulator de mers uman. Datele sunt generate din codul Python al proiectului; documentația completă se află în folderul <code>docs</code> al repository-ului.</div></footer>
 
 <script src="data/mers.js"></script>
 <script>
@@ -238,7 +238,7 @@ function calcHip(k) {
   const fr = F[k], i = fr.i;
   if (i.kind === 'stand') return `<p>Nu se face niciun pas. Șoldul stă deasupra gleznelor, la înălțimea</p><div class="eq">y_șold = h_a + R_s = ${f(ha, 2)} + ${f(C.Rs, 4)} = ${f(fr.hip[1], 4)} m</div><p>adică piciorul complet întins (R_s = 0,99999·(u + L)).</p>`;
   let law;
-  if (i.kind === 'first') law = `Primul pas pornește din repaus: legea pătratică din C3
+  if (i.kind === 'first') law = `Primul pas pornește din repaus: lege pătratică
 α = α_m · τ² = ${dg(C.alpha_m)} · ${f(i.tau, 3)}² = ${dg(i.alpha)}
 r = R + (R_s − R)·(1 − smooth(τ/0,4)) = ${f(i.r, 4)} m`;
   else if (i.kind === 'mid') law = `Pendul inversat:  α'' = (g/R)·sin α
