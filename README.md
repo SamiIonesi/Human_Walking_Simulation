@@ -29,12 +29,27 @@ Documentele se citesc în ordine; fiecare se bazează pe cel anterior.
 
 ## Pornire
 
-Necesită Python 3.10 sau mai nou.
+Necesită Python 3.10 sau mai nou ([python.org](https://www.python.org/downloads/); la instalare pe Windows
+se bifează **Add Python to PATH**).
+
+**1. Descarcă proiectul.** Pe pagina repository-ului: **Code → Download ZIP**, apoi dezarhivează-l
+(sau `git clone https://github.com/SamiIonesi/Human_Walking_Simulation.git`).
+
+**2. Deschide un terminal în folderul proiectului**, adică folderul în care se află `main.py`:
+
+- în VS Code: **File → Open Folder...**, alegi folderul proiectului, apoi **Terminal → New Terminal**;
+- sau în Windows Explorer: intri în folderul proiectului, scrii `cmd` în bara de adresă și apeși Enter.
+
+**3. Instalează bibliotecile și pornește aplicația** (comenzile se rulează în acel terminal):
 
 ```
 pip install -r requirements.txt
 python main.py
 ```
+
+Pe Windows, dacă `python` nu este recunoscut, încearcă `py main.py` (și `py -m pip install -r requirements.txt`).
+
+![Interfața aplicației](docs/img/interfata.png)
 
 În fereastra aplicației se aleg viteza (pași/min), numărul de pași, lungimea pasului, lungimile coapsei
 și gambei, fundalul, apoi se apasă **PORNEȘTE**. **Afișează graficele** arată unghiurile articulațiilor,
@@ -58,13 +73,13 @@ Project_Human_Walking/
     ├── 01_Obiectiv.md ... 05_Muzica_si_sincronizare.md
     ├── index.html           exploratorul interactiv
     ├── data/mers.js         datele mersului (generate)
-    └── img/                 figurile și animația (generate)
+    └── img/                 figurile, animația și captura interfeței
 ```
 
 ## Regenerarea documentației
 
 Figurile și datele exploratorului sunt calculate chiar de codul proiectului, deci arată aceleași
-numere ca aplicația. După orice modificare a codului:
+numere ca aplicația. După orice modificare a codului, rulează în același terminal (deschis în folderul proiectului):
 
 ```
 python tools/export_date.py
