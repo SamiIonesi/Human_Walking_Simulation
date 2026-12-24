@@ -1,0 +1,10 @@
+# Fișiere generate automat - nu se urcă pe GitHub
+__pycache__/
+*.pyc
+music_cache/
+exports/
+music/
+.venv/
+venv/
+.vscode/
+desktop.ini

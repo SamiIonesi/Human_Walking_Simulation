@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploratorul_mersului</title>
+<meta name="claude:search" content="Explorator interactiv în limba română pentru un model de mers uman cu două picioare: parcurgi mersul cadru cu cadru, sari la oricare dintre stările 0-6 și vezi calculele pentru pendulul inversat al șoldului, traiectoria piciorului în balans și cinematica inversă cu Jacobianul. Are un desen vectorial al omulețului, grafice ale unghiurilor și determinantului, și o secțiune care rulează algoritmul de cinematică inversă pas cu pas. Seamănă cu un material de curs de biomecanică sau robotică.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eeea);--mut:light-dark(#5c5c5c,#b7aea8);--acc:#ff4a1c;--R:light-dark(#1f6fd1,#6fa8ff);--L:light-dark(#8f99a6,#9aa3ad);--soft:light-dark(#f4f1ee,#1e1714);--line:light-dark(#d9d4cf,#3a302b);--ok:light-dark(#127a3e,#5fd08f);--body:light-dark(#2b2d42,#d8d4ea);--skin:#f2c9a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(34px,5.5vw,50px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(4vw,16px)}.wrap{max-width:1280px;margin:0 auto}
+p{max-width:75ch}code,.m{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+button,select{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.stage{background:light-dark(#eaf1f9,#162029);border-radius:10px;overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.states button{min-width:44px;padding:0 10px}
+.tl{display:flex;height:26px;border-radius:6px;overflow:hidden;margin-top:10px;position:relative;cursor:pointer}
+.tl div{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+.tl .cur{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--acc);pointer-events:none}
+.now{background:var(--soft);border-radius:10px;padding:14px 16px}
+.now .big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1.1}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:13px;color:var(--mut);font-weight:600}.kv span{font-weight:600}
+label.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
+</style>
+<header class="band"><div class="wrap">
+<h1>Exploratorul mersului</h1>
+<p>Fiecare cadru al mersului, calculat chiar de codul proiectului (<code>gait.py</code>, exportat cu <code>tools/export_date.py</code>). Pornește animația, mută cursorul sau sari direct la o stare. În dreapta și mai jos vezi calculele pentru cadrul curent: șoldul, piciorul în balans și cinematica inversă a ambelor picioare.</p>
+<div class="top" style="margin-top:16px">
+<div>
+<div class="stage"><svg id="scene" viewBox="0 0 640 420" role="img" aria-label="Omulețul în cadrul curent"></svg></div>
+<div class="tl" id="tl" title="Linia timpului: clic pentru a sări"></div>
+<input type="range" id="fr" min="0" max="299" value="0" aria-label="Cadrul">
+<div class="ctl">
+<button class="pri" id="play">▶ Pornește</button>
+<button id="prev" aria-label="Cadrul anterior">◀ cadru</button><button id="next" aria-label="Cadrul următor">cadru ▶</button>
+<select id="spd" aria-label="Viteza"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option></select>
+<label class="tg"><input type="checkbox" id="cons" checked> construcțiile</label>
+</div>
+<div class="states" id="sb"></div>
+</div>
+<div class="now">
+<div class="big" id="stName"></div>
+<div id="stDesc" style="margin-top:6px"></div>
+<div class="kv">
+<div><b>Timp</b><span id="kT" class="m"></span></div>
+<div><b>Cadru</b><span id="kF" class="m"></span></div>
+<div><b>Pasul</b><span id="kK"></span></div>
+<div><b>Progres τ</b><span id="kTau" class="m"></span></div>
+<div><b>Sprijin</b><span id="kSt"></span></div>
+<div><b>Balans</b><span id="kSw"></span></div>
+</div>
+<p style="font-size:14px;color:var(--mut);margin:10px 0 0">Albastru = piciorul drept (în față), gri = piciorul stâng. În construcții: ■ glezna de sprijin (pivotul pendulului), arcul punctat al șoldului, ✕ ținta piciorului în balans, ○ poziția dorită a gleznei.</p>
+</div>
+</div>
+</div></header>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border-radius:10px;padding:16px 18px}
+.eq{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre;overflow-x:auto;margin:8px 0}
+.alt{background:var(--soft)}.alt .eq{background:light-dark(#f7f5f2,#191311)}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600;font-size:13px}
+.tj{background:light-dark(#dfeaff,#1b2a45);color:light-dark(#0d3a8a,#a8c6ff)}.ts{background:light-dark(#ffe1d8,#3d1a10);color:light-dark(#8a2a0d,#ffb39c)}
+.legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:600px){.legs{grid-template-columns:minmax(0,1fr)}}
+.legs h3{font-size:20px}
+</style>
+<section class="band alt"><div class="wrap">
+<h2>Calculele pentru cadrul curent</h2>
+<div class="calc">
+<div class="card"><h3>1. Șoldul: pendulul inversat</h3><div id="cHip"></div></div>
+<div class="card"><h3>2. Piciorul în balans</h3><div id="cSw"></div></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>3. Cinematica inversă a ambelor picioare</h3>
+<p style="margin:0 0 8px">Ținta fiecărei glezne, față de șold, intră în <code>ik_track</code>, care întoarce θ și ζ. Verificarea: cinematica directă cu unghiurile găsite trebuie să dea din nou ținta.</p>
+<div class="legs"><div id="cR"></div><div id="cL"></div></div></div>
+</div></section>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:4px}.lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+</style>
+<section class="band"><div class="wrap">
+<h2>Unghiurile și determinantul în timp</h2>
+<div class="charts">
+<div><svg id="chA" viewBox="0 0 600 220" role="img" aria-label="Unghiurile articulațiilor în timp"></svg>
+<div class="lg"><span><i style="background:var(--R)"></i>θ dreapta</span><span><i style="background:#e67e22"></i>ζ dreapta</span><span><i style="background:var(--L)"></i>θ stânga</span><span><i style="background:#b9770e"></i>ζ stânga</span></div></div>
+<div><svg id="chD" viewBox="0 0 600 220" role="img" aria-label="Determinantul Jacobianului în timp"></svg>
+<div class="lg"><span><i style="background:var(--R)"></i>det J dreapta</span><span><i style="background:var(--L)"></i>det J stânga</span><span><i style="background:light-dark(#ffd2c4,#4a1d10);height:10px"></i>zona singulară</span><span><i style="background:var(--acc);height:8px;width:8px;border-radius:50%"></i>incremente predeterminate</span></div></div>
+</div>
+<p style="font-size:14px;color:var(--mut)">Benzile colorate din fundal sunt stările (albastru = 1-3, portocaliu = 4-6, gri = 0). Linia portocalie verticală este cadrul curent; clic pe grafic pentru a sări.</p>
+</div></section>
+
+<style>
+table.log{border-collapse:collapse;width:100%;font-size:14px}table.log th,table.log td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.ik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}@media(max-width:900px){.ik{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt"><div class="wrap">
+<h2>Cinematica inversă pas cu pas, pentru cadrul curent</h2>
+<p>Algoritmul din <code>kinematics.py</code>, rulat aici pentru piciorul ales. În simulare, fiecare cadru pornește de la unghiurile cadrului anterior, deci ajunge în 1-3 corecții. Alege „de la piciorul drept” ca să vezi ce se întâmplă în zona singulară.</p>
+<div class="ctl">
+<button id="ikR" class="on">Piciorul drept</button><button id="ikL">Piciorul stâng</button>
+<select id="ikStart" aria-label="Punctul de pornire"><option value="prev">de la cadrul anterior</option><option value="str">de la piciorul drept (θ = ζ = 0)</option></select>
+<button class="pri" id="ikRun">Rulează</button>
+</div>
+<div class="ik" style="margin-top:12px">
+<div class="card"><div id="ikInfo"></div></div>
+<div class="card scroll"><table class="log"><thead><tr><th>Pas</th><th>|e|</th><th>Metoda</th><th>Δθ</th><th>Δζ</th><th>θ</th><th>ζ</th></tr></thead><tbody id="ikLog"></tbody></table></div>
+</div>
+<p style="font-size:14px;color:var(--mut);margin-top:16px">Constantele, aceleași ca în cod: ε = <span id="cEps"></span>, Δζ predeterminat = <span id="cDz"></span> rad, corecția maximă = <span id="cMs"></span> rad, cel mult 40 de iterații, toleranța 0,01 mm.</p>
+</div></section>
+
+<footer class="band" style="font-size:14px;color:var(--mut)"><div class="wrap">Proiect „Controlul mișcării biomecanice”, TUIASI. Datele sunt generate din codul Python al proiectului; documentația completă se află în folderul <code>docs</code> al repository-ului.</div></footer>
+
+<script src="data/mers.js"></script>
+<script>
+{
+const M = window.MERS;
+if (!M) { document.querySelector('header p').textContent = 'Lipsește fișierul data/mers.js. Rulează: python tools/export_date.py'; throw new Error('no data'); }
+const F = M.frames, P = M.params, C = M.const, N = F.length, D = Math.PI / 180;
+const $ = id => document.getElementById(id);
+const f = (v, n = 3) => (Math.abs(v) < 5 * 10 ** -(n + 1) ? 0 : v).toFixed(n).replace('.', ',').replace('-', '−');
+const dg = r => f(r / D, 1) + '°';
+const pt = a => '(' + f(a[0]) + '; ' + f(a[1]) + ')';
+const NAMES = ['Starea 0: stă în picioare', 'Starea 1: se ridică piciorul drept', 'Starea 2: piciorul drept în balans', 'Starea 3: piciorul drept aterizează', 'Starea 4: se ridică piciorul stâng', 'Starea 5: piciorul stâng în balans', 'Starea 6: piciorul stâng aterizează'];
+const DESC = ['Ambele picioare pe sol, aproape drepte. Genunchiul este în zona singulară, deci cinematica inversă folosește incremente predeterminate.',
+  'Piciorul stâng susține corpul. Piciorul drept își ridică călcâiul, rotindu-se în jurul vârfului, care rămâne pe sol.',
+  'Corpul trece peste piciorul stâng (pendulul inversat ajunge în vârf). Piciorul drept se duce înainte pe un arc, ridicat cu cel mult 7 cm.',
+  'Șoldul coboară pe partea din față a arcului; piciorul drept se întinde și aterizează la ținta S în fața piciorului stâng.',
+  'Oglinda Stării 1: piciorul drept susține corpul, piciorul stâng își ridică călcâiul.',
+  'Oglinda Stării 2: corpul trece peste piciorul drept, piciorul stâng se duce înainte.',
+  'Oglinda Stării 3: piciorul stâng aterizează.'];
+const KIND = {first: 'primul pas', mid: 'pas din mijloc', last: 'ultimul pas', stand: 'în picioare'};
+const SIDE = {R: 'dreptul', L: 'stângul'}, LEG = {R: 'drept', L: 'stâng'};
+const SCOL = ['#a8b4c4', '#4c8ee8', '#2d6fd6', '#1b4fa6', '#f0a24a', '#e8862a', '#c2661b'];
+const EPS = C.EPS_SING, DZ = C.DZ_PRE, MAXS = C.MAX_STEP, u = P.u, L = P.L, ha = P.ha, T = C.T;
+$('cEps').textContent = f(EPS, 2); $('cDz').textContent = f(DZ, 2); $('cMs').textContent = f(MAXS, 2);
+
+/* ---- kinematics (same as kinematics.py) ---- */
+const fk = (th, ze) => { const k = [u * Math.sin(th), -u * Math.cos(th)]; return {k, a: [k[0] + L * Math.sin(th - ze), k[1] - L * Math.cos(th - ze)]}; };
+const jac = (th, ze) => { const c1 = Math.cos(th), s1 = Math.sin(th), c2 = Math.cos(th - ze), s2 = Math.sin(th - ze); return [[u * c1 + L * c2, -L * c2], [u * s1 + L * s2, -L * s2]]; };
+const dir = v => Math.atan2(v[0], -v[1]);
+const smooth = s => { s = Math.min(Math.max(s, 0), 1); return s ** 3 * (10 - 15 * s + 6 * s * s); };
+const hermite = (s, v0) => { s = Math.min(Math.max(s, 0), 1); return (s ** 3 - 2 * s * s + s) * v0 + (-2 * s ** 3 + 3 * s * s); };
+const rotcw = (b, v) => [v[0] * Math.cos(b) + v[1] * Math.sin(b), -v[0] * Math.sin(b) + v[1] * Math.cos(b)];
+function ikRun(th, ze, tgt) {
+  const reach = (u + L) * 0.9995, r = Math.hypot(...tgt), log = [];
+  let clamped = false;
+  if (r > reach) { tgt = [tgt[0] * reach / r, tgt[1] * reach / r]; clamped = true; }
+  for (let it = 1; it <= 40; it++) {
+    let p = fk(th, ze).a; const e = [tgt[0] - p[0], tgt[1] - p[1]], en = Math.hypot(...e);
+    if (en < 1e-5) { log.push({it, en, m: 'gata', dth: 0, dze: 0, th, ze}); break; }
+    const th0 = th, ze0 = ze;
+    if (Math.abs(Math.sin(ze)) < EPS) {
+      const dl = Math.hypot(...p) - Math.hypot(...tgt); let dz = Math.abs(dl) < 2e-4 ? 0 : (dl > 0 ? DZ : -DZ);
+      const nz = Math.max(ze + dz, 0); dz = nz - ze; ze = nz; th += dz / 2;
+      const p2 = fk(th, ze).a; th += dir(tgt) - dir(p2);
+      log.push({it, en, m: 's', dth: th - th0, dze: ze - ze0, th, ze});
+      if (dz === 0) break;
+      continue;
+    }
+    const J = jac(th, ze), dt = J[0][0] * J[1][1] - J[0][1] * J[1][0];
+    let d0 = (J[1][1] * e[0] - J[0][1] * e[1]) / dt, d1 = (-J[1][0] * e[0] + J[0][0] * e[1]) / dt; const n = Math.hypot(d0, d1);
+    if (n > MAXS) { d0 *= MAXS / n; d1 *= MAXS / n; }
+    th += d0; ze = Math.max(ze + d1, 0);
+    log.push({it, en, m: 'j', dth: th - th0, dze: ze - ze0, th, ze});
+  }
+  return {th, ze, log, tgt, clamped};
+}
+
+/* ---- state buttons and timeline ---- */
+const firstOf = s => { for (let k = 0; k < N; k++) if (F[k].s === s && (s === 0 || F[k].i.kind === 'mid')) return k; return 0; };
+$('sb').innerHTML = NAMES.map((n, s) => `<button data-s="${s}" title="${n}">${s}</button>`).join('');
+let segs = [], st0 = 0;
+for (let k = 1; k <= N; k++) if (k === N || F[k].s !== F[st0].s) { segs.push([st0, k - st0, F[st0].s]); st0 = k; }
+$('tl').innerHTML = segs.map(([a, n, s]) => `<div style="width:${100 * n / N}%;background:${SCOL[s]}">${n > 8 ? s : ''}</div>`).join('') + '<span class="cur" id="tlc"></span>';
+
+/* ---- scene ---- */
+const W = 640, H = 420, SC = H / 2.2, Y0 = 0.2;
+let cur = 0, playing = false, last = 0, acc = 0;
+function drawScene(k) {
+  const fr = F[k], cx = fr.cam, X = x => W / 2 + (x - cx) * SC, Y = y => H - (y + Y0) * SC;
+  const ln = (names, col, w, extra = '') => `<polyline points="${names.map(n => X(fr[n][0]) + ',' + Y(fr[n][1])).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  let s = `<rect x="0" y="${Y(0)}" width="${W}" height="${H - Y(0)}" style="fill:light-dark(#d9cfbf,#3a3127)"/>`;
+  s += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#8a7f70" stroke-width="2"/>`;
+  for (let g = Math.floor((cx - 2) * 2) / 2; g < cx + 2; g += 0.5) s += `<line x1="${X(g)}" y1="${Y(0)}" x2="${X(g) - 8}" y2="${Y(0) + 14}" stroke="#a89c8c"/><text x="${X(g)}" y="${Y(0) + 30}" font-size="11" text-anchor="middle" style="fill:var(--mut)">${f(g, 1)} m</text>`;
+  const info = fr.i, cons = $('cons').checked;
+  if (cons && info.kind !== 'stand') {
+    const piv = [info.a, ha], am = C.alpha_m;
+    let d = ''; for (let j = 0; j <= 40; j++) { const t = -am + 2 * am * j / 40; d += (j ? 'L' : 'M') + X(piv[0] + info.r * Math.sin(t)) + ' ' + Y(piv[1] + info.r * Math.cos(t)); }
+    s += `<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="3 5"/>`;
+    s += `<line x1="${X(piv[0])}" y1="${Y(piv[1])}" x2="${X(fr.hip[0])}" y2="${Y(fr.hip[1])}" stroke="var(--acc)" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${X(piv[0])}" y1="${Y(piv[1])}" x2="${X(piv[0])}" y2="${Y(piv[1] + 0.45)}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+    s += `<text x="${X(piv[0]) + (info.alpha >= 0 ? 6 : -40)}" y="${Y(piv[1] + 0.3)}" font-size="15" font-weight="700" style="fill:var(--acc)">α=${f(info.alpha / D, 1)}°</text>`;
+    s += `<rect x="${X(piv[0]) - 6}" y="${Y(piv[1]) - 6}" width="12" height="12" style="fill:var(--acc)"/>`;
+    const tx = X(info.target), ty = Y(ha);
+    s += `<path d="M${tx - 8} ${ty - 8}L${tx + 8} ${ty + 8}M${tx + 8} ${ty - 8}L${tx - 8} ${ty + 8}" stroke="#e67e22" stroke-width="3.5" stroke-linecap="round"/>`;
+    s += `<circle cx="${X(info.dorit[0])}" cy="${Y(info.dorit[1])}" r="9" fill="none" stroke="#e67e22" stroke-width="2"/>`;
+  }
+  s += ln(['hip', 'kneeL', 'ankL'], 'var(--L)', 8) + ln(['ankL', 'heelL', 'toeL', 'ankL'], 'var(--L)', 5) + ln(['shoulder', 'elbL', 'handL'], 'var(--L)', 7);
+  s += ln(['hip', 'shoulder'], 'var(--body)', 15) + ln(['shoulder', 'head'], 'var(--skin)', 8);
+  s += `<circle cx="${X(fr.head[0])}" cy="${Y(fr.head[1])}" r="${P.head_r * SC}" fill="var(--skin)" stroke="var(--body)" stroke-width="2"/>`;
+  s += `<circle cx="${X(fr.head[0] + 0.05)}" cy="${Y(fr.head[1] + 0.02)}" r="3" fill="var(--body)"/>`;
+  s += ln(['hip', 'kneeR', 'ankR'], 'var(--R)', 9) + ln(['ankR', 'heelR', 'toeR', 'ankR'], 'var(--R)', 6) + ln(['shoulder', 'elbR', 'handR'], 'var(--R)', 8);
+  for (const n of ['hip', 'kneeR', 'ankR', 'kneeL', 'ankL']) s += `<circle cx="${X(fr[n][0])}" cy="${Y(fr[n][1])}" r="5" fill="var(--bg)" stroke="var(--body)" stroke-width="2"/>`;
+  s += `<text x="12" y="24" font-size="15" font-weight="600" style="fill:var(--ink)">t = ${f(fr.t, 2)} s</text>`;
+  $('scene').innerHTML = s;
+}
+
+/* ---- calculations ---- */
+function stepContext(k) {
+  const info = F[k].i; if (info.kind === 'stand') return null;
+  let j = k; while (j > 0 && F[j - 1].i.kind !== 'stand' && F[j - 1].i.a === info.a && F[j - 1].i.sw === info.sw && F[j - 1].i.tau < F[j].i.tau) j--;
+  let P1 = null, B1 = 0;
+  for (let q = j; q < N && F[q].i.a === info.a && F[q].i.sw === info.sw && F[q].i.tau <= C.tau_h; q++) { P1 = F[q].i.dorit; B1 = Math.max(B1, F[q].i.beta); }
+  return {start: j, P1, B1, b: info.kind === 'first' ? info.a : info.a - C.S};
+}
+function calcHip(k) {
+  const fr = F[k], i = fr.i;
+  if (i.kind === 'stand') return `<p>Nu se face niciun pas. Șoldul stă deasupra gleznelor, la înălțimea</p><div class="eq">y_șold = h_a + R_s = ${f(ha, 2)} + ${f(C.Rs, 4)} = ${f(fr.hip[1], 4)} m</div><p>adică piciorul complet întins (R_s = 0,99999·(u + L)).</p>`;
+  let law;
+  if (i.kind === 'first') law = `Primul pas pornește din repaus: legea pătratică din C3
+α = α_m · τ² = ${dg(C.alpha_m)} · ${f(i.tau, 3)}² = ${dg(i.alpha)}
+r = R + (R_s − R)·(1 − smooth(τ/0,4)) = ${f(i.r, 4)} m`;
+  else if (i.kind === 'mid') law = `Pendul inversat:  α'' = (g/R)·sin α
+integrat cu pas de 1 ms, de la −α_m la +α_m în T = ${f(T, 2)} s
+viteza inițială (bisecție): ω0 = ${f(C.w0[String(T)] ?? Object.values(C.w0)[0], 3)} rad/s
+la t = τ·T = ${f(i.tau * T, 3)} s  →  α = ${dg(i.alpha)},  r = R = ${f(i.r, 4)} m`;
+  else law = `Ultimul pas aduce corpul la oprire:
+α = −α_m · (1 − τ)² = ${dg(i.alpha)}
+r = R + (R_s − R)·smooth((τ − 0,55)/0,45) = ${f(i.r, 4)} m`;
+  return `<p>Glezna de sprijin (piciorul ${LEG[i.st]}) stă fixă la a = ${f(i.a, 2)} m; șoldul se mișcă pe un arc în jurul ei.</p>
+<div class="eq">${law}</div>
+<div class="eq">șold = (a + r·sin α,  h_a + r·cos α)
+     = (${f(i.a, 2)} + ${f(i.r, 4)}·sin(${dg(i.alpha)}),  ${f(ha, 2)} + ${f(i.r, 4)}·cos(${dg(i.alpha)}))
+     = ${pt(fr.hip)} m</div>
+<p style="font-size:14px;color:var(--mut);margin:0">R = ${f(C.R, 4)} m (genunchi de sprijin la 14°), α_m = ${dg(C.alpha_m)}, S = ${f(C.S, 2)} m.</p>`;
+}
+function calcSwing(k) {
+  const fr = F[k], i = fr.i;
+  if (i.kind === 'stand') return `<p>Ambele glezne stau pe sol, cu talpa plată (β = 0):</p><div class="eq">glezna dreaptă = ${pt(fr.ankR)} m
+glezna stângă  = ${pt(fr.ankL)} m</div>`;
+  const ctx = stepContext(k), sw = i.sw, ank = fr['ank' + sw];
+  let s = `<p>Piciorul ${LEG[sw]} merge de la x = ${f(ctx.b, 2)} m la ținta x = ${f(i.target, 2)} m${i.kind === 'last' ? ' (lângă piciorul de sprijin)' : ' (S în fața piciorului de sprijin)'}.</p>`;
+  if (i.tau <= C.tau_h) {
+    const b0 = 25 * D, beta0 = b0 * smooth(i.tau / C.tau_h);
+    s += `<p><b>Faza 1: ridicarea călcâiului</b> (τ ≤ ${f(C.tau_h, 2)}), rotire în jurul vârfului:</p>
+<div class="eq">β = 25° · smooth(τ/τ_h) = 25° · smooth(${f(i.tau, 3)}/${f(C.tau_h, 2)}) = ${dg(beta0)}${Math.abs(i.beta - beta0) > 1e-3 ? `\nrotire suplimentară (șoldul s-a îndepărtat): β = ${dg(i.beta)}` : ''}
+vârful = (b + l_f, 0) = (${f(ctx.b + P.lf, 3)}; 0)
+glezna = vârful − R_cw(β)·[l_f; −h_a]
+       = ${pt(i.dorit)} m</div>`;
+  } else {
+    const sg = (i.tau - C.tau_h) / (1 - C.tau_h), ms = hermite(sg, 1.6), sm = smooth(sg), lift = 0.07 * (i.kind === 'last' ? 0.7 : 1) * Math.sin(Math.PI * sg) ** 1.5;
+    const x = ctx.P1[0] + (i.target - ctx.P1[0]) * ms, y = ctx.P1[1] + (ha - ctx.P1[1]) * sm + lift;
+    const hip = fr.hip, dist = Math.hypot(x - hip[0], y - hip[1]), corr = dist > C.R_swing + 1e-6;
+    s += `<p><b>Faza 2: arcul</b> de la P1 = ${pt(ctx.P1)} (sfârșitul ridicării călcâiului) la țintă:</p>
+<div class="eq">σ = (τ − τ_h)/(1 − τ_h) = ${f(sg, 3)}
+hermite(σ, 1,6) = ${f(ms, 4)}    smooth(σ) = ${f(sm, 4)}    ridicarea = ${f(lift, 4)} m
+x = ${f(ctx.P1[0])} + (${f(i.target, 2)} − ${f(ctx.P1[0])})·${f(ms, 4)} = ${f(x, 4)}
+y = ${f(ctx.P1[1])} + (${f(ha, 2)} − ${f(ctx.P1[1])})·${f(sm, 4)} + ${f(lift, 4)} = ${f(y, 4)}
+β = β1·(1 − smooth σ) − 12°·sin²(πσ)·σ = ${dg(i.beta)}   (β1 = ${dg(ctx.B1)})</div>`;
+    s += corr ? `<p><b>Corecția de accesibilitate:</b> distanța șold-gleznă ar fi ${f(dist, 4)} m &gt; R_sw = ${f(C.R_swing, 4)} m, deci glezna se mută pe orizontală:</p><div class="eq">x = x_șold + √(R_sw² − Δy²) = ${f(i.dorit[0], 4)}  →  glezna = ${pt(i.dorit)} m</div>`
+      : `<p style="margin:0">Distanța șold-gleznă: ${f(dist, 4)} m ≤ R_sw = ${f(C.R_swing, 4)} m, nu e nevoie de corecție.</p>`;
+  }
+  return s;
+}
+function calcLeg(k, sd) {
+  const fr = F[k], th = fr['th' + sd], ze = fr['ze' + sd], hip = fr.hip, ank = fr['ank' + sd];
+  const rel = [ank[0] - hip[0], ank[1] - hip[1]], J = jac(th, ze), g = fr['g' + sd], kn = fk(th, ze).k;
+  const role = fr.i.kind === 'stand' ? 'pe sol' : (fr.i.sw === sd ? 'în balans' : 'de sprijin');
+  return `<h3 style="color:var(--${sd})">Piciorul ${LEG[sd]} (${role})</h3>
+<div class="eq">ținta față de șold = glezna − șold
+  = ${pt(ank)} − ${pt(hip)} = ${pt(rel)}
+rezultat: θ = ${dg(th)}   ζ = ${dg(ze)}   ${g ? 'metoda: predeterminat' : 'metoda: Jacobian'}
+
+verificare (cinematica directă):
+  genunchi = u·(sin θ, −cos θ) = ${pt(kn)}
+  gamba la θ − ζ = ${dg(th - ze)}
+  gleznă = genunchi + L·(sin(θ−ζ), −cos(θ−ζ)) = ${pt(fk(th, ze).a)}
+
+J = [ ${f(J[0][0])}   ${f(J[0][1])} ]
+    [ ${f(J[1][0])}   ${f(J[1][1])} ]
+det J = u·L·sin ζ = ${f(u, 2)}·${f(L, 2)}·sin(${dg(ze)}) = ${f(fr['det' + sd], 4)} m²</div>
+<p style="margin:0">${g ? '<span class="tag ts">predeterminat</span> |sin ζ| = ' + f(Math.abs(Math.sin(ze)), 3) + ' < ε: zona singulară, J⁻¹ nu se folosește.' : '<span class="tag tj">Jacobian</span> |sin ζ| = ' + f(Math.abs(Math.sin(ze)), 3) + ' ≥ ε: [Δθ, Δζ] = J⁻¹·e.'}</p>`;
+}
+
+/* ---- charts ---- */
+const CW = 600, CH = 220, cx0 = 46, cx1 = 590, cy0 = 190, cy1 = 12, tMax = F[N - 1].t;
+const CX = t => cx0 + (cx1 - cx0) * t / tMax;
+function bands() { return segs.map(([a, n, s]) => `<rect x="${CX(F[a].t)}" y="${cy1}" width="${CX(F[Math.min(a + n, N - 1)].t) - CX(F[a].t) + (a + n >= N ? 4 : 0)}" height="${cy0 - cy1}" fill="${SCOL[s]}" opacity="0.15"/>`).join(''); }
+function axes(lo, hi, ticks, unit) {
+  const Yv = v => cy0 - (cy0 - cy1) * (v - lo) / (hi - lo); let s = '';
+  for (const v of ticks) s += `<line x1="${cx0}" y1="${Yv(v)}" x2="${cx1}" y2="${Yv(v)}" stroke="var(--line)"/><text x="${cx0 - 6}" y="${Yv(v) + 4}" font-size="12" text-anchor="end" style="fill:var(--mut)">${f(v, unit === '°' ? 0 : 2)}${unit}</text>`;
+  for (let t = 0; t <= tMax + 1e-9; t += 1) s += `<text x="${CX(t)}" y="${cy0 + 18}" font-size="12" text-anchor="middle" style="fill:var(--mut)">${t} s</text>`;
+  return {s, Yv};
+}
+function series(key, Yv, col, dash, conv = v => v) { return `<path d="${F.map((fr, k) => (k ? 'L' : 'M') + CX(fr.t).toFixed(1) + ' ' + Yv(conv(fr[key])).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2" ${dash ? 'stroke-dasharray="6 4"' : ''}/>`; }
+{
+  const A = axes(-25, 60, [-20, 0, 20, 40, 60], '°'), dgc = v => v / D;
+  $('chA').innerHTML = bands() + A.s + series('thR', A.Yv, 'var(--R)', false, dgc) + series('zeR', A.Yv, '#e67e22', false, dgc) + series('thL', A.Yv, 'var(--L)', true, dgc) + series('zeL', A.Yv, '#b9770e', true, dgc) + `<line id="cA" y1="${cy1}" y2="${cy0}" stroke="var(--acc)" stroke-width="2.5"/>`;
+  const uL = u * L, B = axes(0, 0.17, [0, 0.05, 0.1, 0.15], '');
+  let dots = ''; F.forEach(fr => { if (fr.gR || fr.gL) dots += `<circle cx="${CX(fr.t)}" cy="${B.Yv(Math.min(fr.detR, fr.detL))}" r="2.6" fill="var(--acc)"/>`; });
+  $('chD').innerHTML = bands() + `<rect x="${cx0}" y="${B.Yv(uL * EPS)}" width="${cx1 - cx0}" height="${cy0 - B.Yv(uL * EPS)}" style="fill:light-dark(#ffd2c4,#4a1d10)" opacity="0.8"/>` + B.s + series('detR', B.Yv, 'var(--R)', false) + series('detL', B.Yv, 'var(--L)', true) + dots + `<line id="cD" y1="${cy1}" y2="${cy0}" stroke="var(--acc)" stroke-width="2.5"/>`;
+}
+for (const id of ['chA', 'chD']) $(id).addEventListener('click', e => { const r = $(id).getBoundingClientRect(), x = (e.clientX - r.left) * CW / r.width, t = (x - cx0) / (cx1 - cx0) * tMax; go(Math.round(Math.min(Math.max(t, 0), tMax) * P.fps)); });
+
+/* ---- IK step-by-step ---- */
+let ikSide = 'R';
+function runIK() {
+  const k = cur, fr = F[k], sd = ikSide, prev = F[Math.max(0, k - 1)];
+  const start = $('ikStart').value === 'str' || k === 0 ? [0, 0] : [prev['th' + sd], prev['ze' + sd]];
+  const tgt = [fr['ank' + sd][0] - fr.hip[0], fr['ank' + sd][1] - fr.hip[1]];
+  const r = ikRun(start[0], start[1], tgt);
+  $('ikInfo').innerHTML = `<p style="margin-top:0"><b>Cadrul ${k}</b>, piciorul ${LEG[sd]}.</p><div class="eq">pornire: θ = ${dg(start[0])}, ζ = ${dg(start[1])}
+ținta (față de șold) = ${pt(tgt)}${r.clamped ? `\nținta e prea departe → adusă pe cercul 0,9995·(u+L)\n  = ${pt(r.tgt)}` : ''}
+rezultat: θ = ${dg(r.th)}, ζ = ${dg(r.ze)}
+în simulare:  θ = ${dg(fr['th' + sd])}, ζ = ${dg(fr['ze' + sd])}</div><p style="margin:0">${r.log.length} ${r.log.length === 1 ? 'iterație' : 'iterații'}; ${r.log.filter(x => x.m === 's').length} în zona singulară.</p>`;
+  $('ikLog').innerHTML = r.log.map(x => `<tr><td>${x.it}</td><td class="m">${f(x.en * 1000, 3)} mm</td><td>${x.m === 'j' ? '<span class="tag tj">Jacobian</span>' : x.m === 's' ? '<span class="tag ts">predeterminat</span>' : 'gata'}</td><td class="m">${dg(x.dth)}</td><td class="m">${dg(x.dze)}</td><td class="m">${dg(x.th)}</td><td class="m">${dg(x.ze)}</td></tr>`).join('');
+}
+$('ikR').addEventListener('click', () => { ikSide = 'R'; $('ikR').classList.add('on'); $('ikL').classList.remove('on'); runIK(); });
+$('ikL').addEventListener('click', () => { ikSide = 'L'; $('ikL').classList.add('on'); $('ikR').classList.remove('on'); runIK(); });
+$('ikRun').addEventListener('click', runIK);
+$('ikStart').addEventListener('change', runIK);
+
+/* ---- update ---- */
+function go(k) {
+  cur = Math.min(Math.max(k, 0), N - 1);
+  const fr = F[cur], i = fr.i;
+  $('fr').value = cur;
+  drawScene(cur);
+  $('stName').textContent = NAMES[fr.s];
+  $('stDesc').textContent = DESC[fr.s];
+  $('kT').textContent = f(fr.t, 2) + ' s'; $('kF').textContent = cur + ' / ' + (N - 1);
+  $('kK').textContent = KIND[i.kind]; $('kTau').textContent = i.kind === 'stand' ? '-' : f(i.tau, 3);
+  $('kSt').textContent = i.kind === 'stand' ? 'ambele' : SIDE[i.st]; $('kSw').textContent = i.kind === 'stand' ? '-' : SIDE[i.sw];
+  document.querySelectorAll('#sb button').forEach(b => b.classList.toggle('on', +b.dataset.s === fr.s));
+  $('tlc').style.left = (100 * cur / (N - 1)) + '%';
+  $('cHip').innerHTML = calcHip(cur); $('cSw').innerHTML = calcSwing(cur);
+  $('cR').innerHTML = calcLeg(cur, 'R'); $('cL').innerHTML = calcLeg(cur, 'L');
+  for (const id of ['cA', 'cD']) { const l = $(id); l.setAttribute('x1', CX(fr.t)); l.setAttribute('x2', CX(fr.t)); }
+  if (!playing) runIK();
+}
+function loop(ts) {
+  if (!playing) return;
+  const dt = last ? (ts - last) / 1000 : 0; last = ts; acc += dt * P.fps * +$('spd').value;
+  if (acc >= 1) { const n = Math.floor(acc); acc -= n; if (cur + n >= N) { go(N - 1); stop(); return; } go(cur + n); }
+  requestAnimationFrame(loop);
+}
+function stop() { playing = false; $('play').textContent = '▶ Pornește'; runIK(); }
+$('play').addEventListener('click', () => { if (playing) { stop(); return; } if (cur >= N - 1) go(0); playing = true; last = 0; acc = 0; $('play').textContent = '❚❚ Pauză'; requestAnimationFrame(loop); });
+$('prev').addEventListener('click', () => { stop(); go(cur - 1); });
+$('next').addEventListener('click', () => { stop(); go(cur + 1); });
+$('fr').addEventListener('input', e => { stop(); go(+e.target.value); });
+$('cons').addEventListener('change', () => drawScene(cur));
+$('sb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); go(firstOf(+b.dataset.s) + [0, 3, 9, 3, 3, 9, 3][+b.dataset.s]); } });
+$('tl').addEventListener('click', e => { const r = $('tl').getBoundingClientRect(); stop(); go(Math.round((e.clientX - r.left) / r.width * (N - 1))); });
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return; if (e.key === 'ArrowRight') { stop(); go(cur + 1); } if (e.key === 'ArrowLeft') { stop(); go(cur - 1); } });
+$('fr').max = N - 1;
+go(firstOf(2) + 9);
+window.__go = go;
+}
+</script>
+</body>
+</html>
