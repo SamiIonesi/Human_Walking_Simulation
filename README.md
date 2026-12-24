@@ -1,11 +1,12 @@
 # Simulator de mers uman
 
-Proiect pentru disciplina de doctorat **Controlul mișcării biomecanice** (Universitatea Tehnică „Gheorghe Asachi” din Iași).
+Aplicație Python care simulează și animă mersul uman pe baza unui model biomecanic: cinematică, control pe stări și dinamica unui pendul inversat.
 
 ![Animația mersului](docs/img/demo.gif)
 
 Un omuleț complet (picioare, tălpi, trunchi, brațe, cap) merge în planul sagital. Mersul este construit
-din **stările 0-6** propuse în cursul C3. Unghiurile șoldului și genunchiului se obțin prin
+dintr-o succesiune de **șapte stări (0-6)**: stat în picioare, ridicarea călcâiului, balansul piciorului și
+aterizarea, pentru fiecare picior. Unghiurile șoldului și genunchiului se obțin prin
 **cinematică inversă cu Jacobianul**, cu evitarea singularităților, iar mișcarea șoldului urmează un
 **pendul inversat**. Un ritm generat în Python are tempoul egal cu viteza de mers, astfel încât fiecare
 pas cade pe o bătaie.
@@ -19,7 +20,7 @@ Documentele se citesc în ordine; fiecare se bazează pe cel anterior.
 
 | # | Document | Conținut |
 |---|---|---|
-| 1 | [Obiectivul proiectului](docs/01_Obiectiv.md) | Ce cere cursul, ce face proiectul, ipotezele de modelare |
+| 1 | [Obiectivul proiectului](docs/01_Obiectiv.md) | Scopul proiectului, ce face aplicația, ipotezele de modelare |
 | 2 | [Structura codului](docs/02_Structura_cod.md) | Fiecare fișier, funcțiile lui și cum circulă datele |
 | 3 | [Modelul matematic](docs/03_Model_matematic.md) | Modelul piciorului, cinematica directă, Jacobianul, cinematica inversă, singularitatea |
 | 4 | [Stările 0-6](docs/04_Stari_0-6.md) | Calculele pentru fiecare stare, cu figuri și exemple numerice |
