@@ -5,6 +5,12 @@
 Acest document descrie matematica unui picior (`kinematics.py`) și geometria tălpii și a corpului
 (`gait.py`). Toate calculele pentru stări din [documentul 4](04_Stari_0-6.md) folosesc aceste formule.
 
+Schema de mai jos adună într-un singur loc toate variabilele modelului: corpul întreg în coordonatele
+lumii (A), un picior față de șold (B), lista variabilelor (C) și ordinea calculelor la fiecare cadru (D).
+Valorile din ea sunt calculate de cod.
+
+![Schema variabilelor modelului](img/schema_variabile.png)
+
 ## 3.1 Notații
 
 | Simbol | Semnificație | Unitate | Valoare implicită |

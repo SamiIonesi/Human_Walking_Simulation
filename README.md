@@ -16,7 +16,9 @@ cadru cu cadru, cu ambele picioare, și vezi toate calculele pentru fiecare star
 
 ## Documentație
 
-Documentele se citesc în ordine; fiecare se bazează pe cel anterior.
+Documentele se citesc în ordine; fiecare se bazează pe cel anterior. Pentru o privire de ansamblu,
+[schema variabilelor](docs/img/schema_variabile.png) arată pe un singur desen toate mărimile modelului
+și ordinea calculelor.
 
 | # | Document | Conținut |
 |---|---|---|
