@@ -3,10 +3,17 @@ Generatorul mersului: construiește tot mersul, cadru cu cadru, folosind stăril
 din cursul C3 (slide-urile 45-57):
 
     Starea 0 - stă în picioare, pe ambele picioare
-    Starea 1 - ridicarea piciorului drept           (călcâiul se ridică, genunchiul se îndoaie)
-    Starea 2 - înclinare înainte, pendul inversat pe piciorul stâng, piciorul drept se balansează
-    Starea 3 - piciorul drept se îndreaptă și aterizează, piciorul stâng se pregătește
+    Starea 1 - ridicarea piciorului drept: talpa se desprinde, genunchiul se ridică înainte,
+               corpul urcă peste piciorul stâng până ajunge deasupra lui (alpha = 0)
+    Starea 2 - înclinare înainte (piciorul stâng se înclină, alpha > 0, pendul inversat);
+               revenirea pe sol a piciorului drept
+    Starea 3 - îndreptarea piciorului drept (devine picior de sprijin);
+               piciorul stâng pornește înainte (călcâiul se ridică în jurul vârfului)
     Stările 4-6 - imaginile în oglindă ale stărilor 1-3 (piciorul stâng)
+
+Mersul este continuu, deci ciclul se repetă: 0, 1, 2, 3, 4, 5, 6, 1, 2, ... , 0.
+Un pas (o bătaie) conține: desprinderea (Starea 3 sau 6, tau < tau_h), ridicarea (Starea 1 sau 4,
+până la mijlocul pasului, alpha = 0) și înclinarea cu aterizarea (Starea 2 sau 5).
 
 Mișcarea șoldului:
     - primul pas    : alpha = alpha_m * tau^2           (legea pătratică din curs)
@@ -190,7 +197,8 @@ def build_gait(p: GaitParams):
                 pend_cache[key] = pendulum_alpha(R, alpha_m, dur)
             pts, pal, _ = pend_cache[key]
 
-        base = 0 if side == "R" else 3
+        base = 0 if side == "R" else 3              # stările 1-2 (dreptul) sau 4-5 (stângul)
+        push = 6 if side == "R" else 3              # desprinderea = starea 6 (dreptul) sau 3 (stângul)
         P1, B1, beta_end = None, beta0, 0.0
         for t, tau in frame_times(t0, dur):         # tau = progresul pasului, de la 0 la 1
             # ---- șoldul (pendul inversat în jurul gleznei de sprijin) ----
@@ -230,7 +238,10 @@ def build_gait(p: GaitParams):
                     dx = np.sign(d[0]) * np.sqrt(max(R_swing ** 2 - dy ** 2, 0.0))
                     ank = np.array([hip[0] + dx, ank[1]])
 
-            state = base + (1 if tau < tau_h else (2 if tau < 0.8 else 3))
+            if kind != "first" and tau < tau_h:
+                state = push                        # celălalt picior se îndreaptă, acesta pornește înainte
+            else:
+                state = base + (1 if tau < 0.5 - 1e-9 else 2)   # ridicare, apoi înclinare + revenire pe sol
             ankles = {st: flat_foot(a), side: (ank, beta)}
             frames.append(dict(t=t, hip=hip, ank=ankles, state=state,
                                # mărimile intermediare, păstrate pentru documentație (tools/export_date.py)

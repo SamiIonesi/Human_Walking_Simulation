@@ -7,8 +7,8 @@ Aplicație Python care simulează și animă mersul uman pe baza unui model biom
 ![Animația mersului](docs/img/demo.gif)
 
 Un omuleț complet (picioare, tălpi, trunchi, brațe, cap) merge în planul sagital. Mersul este construit
-dintr-o succesiune de **șapte stări (0-6)**: stat în picioare, ridicarea călcâiului, balansul piciorului și
-aterizarea, pentru fiecare picior. Unghiurile șoldului și genunchiului se obțin prin
+dintr-o succesiune de **șapte stări (0-6)**: stat în picioare, apoi, pentru fiecare picior, ridicarea lui,
+înclinarea înainte cu revenirea pe sol și îndreptarea lui, în timp ce celălalt picior pornește înainte. Unghiurile șoldului și genunchiului se obțin prin
 **cinematică inversă cu Jacobianul**, cu evitarea singularităților, iar mișcarea șoldului urmează un
 **pendul inversat**. Un ritm generat în Python are tempoul egal cu viteza de mers, astfel încât fiecare
 pas cade pe o bătaie.

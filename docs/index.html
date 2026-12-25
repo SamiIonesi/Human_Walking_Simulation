@@ -88,7 +88,7 @@ label.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-wei
 <h2>Calculele pentru cadrul curent</h2>
 <div class="calc">
 <div class="card"><h3>1. Șoldul: pendulul inversat</h3><div id="cHip"></div></div>
-<div class="card"><h3>2. Piciorul în balans</h3><div id="cSw"></div></div>
+<div class="card"><h3>2. Piciorul care pășește</h3><div id="cSw"></div></div>
 </div>
 <div class="card" style="margin-top:22px"><h3>3. Cinematica inversă a ambelor picioare</h3>
 <p style="margin:0 0 8px">Ținta fiecărei glezne, față de șold, intră în <code>ik_track</code>, care întoarce θ și ζ. Verificarea: cinematica directă cu unghiurile găsite trebuie să dea din nou ținta.</p>
@@ -141,14 +141,14 @@ const $ = id => document.getElementById(id);
 const f = (v, n = 3) => (Math.abs(v) < 5 * 10 ** -(n + 1) ? 0 : v).toFixed(n).replace('.', ',').replace('-', '−');
 const dg = r => f(r / D, 1) + '°';
 const pt = a => '(' + f(a[0]) + '; ' + f(a[1]) + ')';
-const NAMES = ['Starea 0: stă în picioare', 'Starea 1: se ridică piciorul drept', 'Starea 2: piciorul drept în balans', 'Starea 3: piciorul drept aterizează', 'Starea 4: se ridică piciorul stâng', 'Starea 5: piciorul stâng în balans', 'Starea 6: piciorul stâng aterizează'];
+const NAMES = ['Starea 0: stă în picioare', 'Starea 1: ridicarea piciorului drept', 'Starea 2: înclinare înainte, revenirea pe sol a piciorului drept', 'Starea 3: îndreptarea piciorului drept, stângul pornește înainte', 'Starea 4: ridicarea piciorului stâng', 'Starea 5: înclinare înainte, revenirea pe sol a piciorului stâng', 'Starea 6: îndreptarea piciorului stâng, dreptul pornește înainte'];
 const DESC = ['Ambele picioare pe sol, aproape drepte. Genunchiul este în zona singulară, deci cinematica inversă folosește incremente predeterminate.',
-  'Piciorul stâng susține corpul. Piciorul drept își ridică călcâiul, rotindu-se în jurul vârfului, care rămâne pe sol.',
-  'Corpul trece peste piciorul stâng (pendulul inversat ajunge în vârf). Piciorul drept se duce înainte pe un arc, ridicat cu cel mult 7 cm.',
-  'Șoldul coboară pe partea din față a arcului; piciorul drept se întinde și aterizează la ținta S în fața piciorului stâng.',
-  'Oglinda Stării 1: piciorul drept susține corpul, piciorul stâng își ridică călcâiul.',
-  'Oglinda Stării 2: corpul trece peste piciorul drept, piciorul stâng se duce înainte.',
-  'Oglinda Stării 3: piciorul stâng aterizează.'];
+  'Piciorul stâng susține corpul. Talpa dreaptă părăsește solul și genunchiul drept urcă înainte, în timp ce corpul urcă peste piciorul stâng, până ajunge deasupra lui (α = 0).',
+  'Piciorul stâng se înclină înainte (α > 0, pendulul inversat coboară). Piciorul drept își continuă arcul și revine pe sol la ținta S în fața piciorului stâng.',
+  'Piciorul drept, care tocmai a aterizat, devine picior de sprijin. Piciorul stâng, rămas în urmă, pornește înainte: își ridică călcâiul, rotindu-se în jurul vârfului.',
+  'Oglinda Stării 1: piciorul drept susține corpul, piciorul stâng se ridică.',
+  'Oglinda Stării 2: piciorul drept se înclină înainte, piciorul stâng revine pe sol.',
+  'Oglinda Stării 3: piciorul stâng devine picior de sprijin, piciorul drept pornește înainte.'];
 const KIND = {first: 'primul pas', mid: 'pas din mijloc', last: 'ultimul pas', stand: 'în picioare'};
 const SIDE = {R: 'dreptul', L: 'stângul'}, LEG = {R: 'drept', L: 'stâng'};
 const SCOL = ['#a8b4c4', '#4c8ee8', '#2d6fd6', '#1b4fa6', '#f0a24a', '#e8862a', '#c2661b'];
@@ -192,7 +192,7 @@ const firstOf = s => { for (let k = 0; k < N; k++) if (F[k].s === s && (s === 0 
 $('sb').innerHTML = NAMES.map((n, s) => `<button data-s="${s}" title="${n}">${s}</button>`).join('');
 let segs = [], st0 = 0;
 for (let k = 1; k <= N; k++) if (k === N || F[k].s !== F[st0].s) { segs.push([st0, k - st0, F[st0].s]); st0 = k; }
-$('tl').innerHTML = segs.map(([a, n, s]) => `<div style="width:${100 * n / N}%;background:${SCOL[s]}">${n > 8 ? s : ''}</div>`).join('') + '<span class="cur" id="tlc"></span>';
+$('tl').innerHTML = segs.map(([a, n, s]) => `<div style="width:${100 * n / N}%;background:${SCOL[s]}">${n > 4 ? s : ''}</div>`).join('') + '<span class="cur" id="tlc"></span>';
 
 /* ---- scene ---- */
 const W = 640, H = 420, SC = H / 2.2, Y0 = 0.2;
@@ -263,7 +263,7 @@ glezna stângă  = ${pt(fr.ankL)} m</div>`;
   let s = `<p>Piciorul ${LEG[sw]} merge de la x = ${f(ctx.b, 2)} m la ținta x = ${f(i.target, 2)} m${i.kind === 'last' ? ' (lângă piciorul de sprijin)' : ' (S în fața piciorului de sprijin)'}.</p>`;
   if (i.tau <= C.tau_h) {
     const b0 = 25 * D, beta0 = b0 * smooth(i.tau / C.tau_h);
-    s += `<p><b>Faza 1: ridicarea călcâiului</b> (τ ≤ ${f(C.tau_h, 2)}), rotire în jurul vârfului:</p>
+    s += `<p><b>Desprinderea</b> (τ ≤ ${f(C.tau_h, 2)}, Starea ${i.sw === 'R' ? 6 : 3}): călcâiul se ridică, rotire în jurul vârfului:</p>
 <div class="eq">β = 25° · smooth(τ/τ_h) = 25° · smooth(${f(i.tau, 3)}/${f(C.tau_h, 2)}) = ${dg(beta0)}${Math.abs(i.beta - beta0) > 1e-3 ? `\nrotire suplimentară (șoldul s-a îndepărtat): β = ${dg(i.beta)}` : ''}
 vârful = (b + l_f, 0) = (${f(ctx.b + P.lf, 3)}; 0)
 glezna = vârful − R_cw(β)·[l_f; −h_a]
@@ -272,7 +272,7 @@ glezna = vârful − R_cw(β)·[l_f; −h_a]
     const sg = (i.tau - C.tau_h) / (1 - C.tau_h), ms = hermite(sg, 1.6), sm = smooth(sg), lift = 0.07 * (i.kind === 'last' ? 0.7 : 1) * Math.sin(Math.PI * sg) ** 1.5;
     const x = ctx.P1[0] + (i.target - ctx.P1[0]) * ms, y = ctx.P1[1] + (ha - ctx.P1[1]) * sm + lift;
     const hip = fr.hip, dist = Math.hypot(x - hip[0], y - hip[1]), corr = dist > C.R_swing + 1e-6;
-    s += `<p><b>Faza 2: arcul</b> de la P1 = ${pt(ctx.P1)} (sfârșitul ridicării călcâiului) la țintă:</p>
+    s += `<p><b>Arcul</b> (${i.tau < 0.5 ? 'ridicarea' : 'înclinarea și revenirea pe sol'}, Starea ${fr.s}) de la P1 = ${pt(ctx.P1)} (sfârșitul desprinderii) la țintă:</p>
 <div class="eq">σ = (τ − τ_h)/(1 − τ_h) = ${f(sg, 3)}
 hermite(σ, 1,6) = ${f(ms, 4)}    smooth(σ) = ${f(sm, 4)}    ridicarea = ${f(lift, 4)} m
 x = ${f(ctx.P1[0])} + (${f(i.target, 2)} − ${f(ctx.P1[0])})·${f(ms, 4)} = ${f(x, 4)}
@@ -371,11 +371,11 @@ $('prev').addEventListener('click', () => { stop(); go(cur - 1); });
 $('next').addEventListener('click', () => { stop(); go(cur + 1); });
 $('fr').addEventListener('input', e => { stop(); go(+e.target.value); });
 $('cons').addEventListener('change', () => drawScene(cur));
-$('sb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); go(firstOf(+b.dataset.s) + [0, 3, 9, 3, 3, 9, 3][+b.dataset.s]); } });
+$('sb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); go(firstOf(+b.dataset.s) + [0, 4, 6, 3, 4, 6, 3][+b.dataset.s]); } });
 $('tl').addEventListener('click', e => { const r = $('tl').getBoundingClientRect(); stop(); go(Math.round((e.clientX - r.left) / r.width * (N - 1))); });
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return; if (e.key === 'ArrowRight') { stop(); go(cur + 1); } if (e.key === 'ArrowLeft') { stop(); go(cur - 1); } });
 $('fr').max = N - 1;
-go(firstOf(2) + 9);
+go(firstOf(1) + 4);
 window.__go = go;
 }
 </script>

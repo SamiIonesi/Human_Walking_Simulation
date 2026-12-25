@@ -156,7 +156,7 @@ R_{cw}(\beta) = \begin{bmatrix}\cos\beta & \sin\beta\\ -\sin\beta & \cos\beta\en
 ```
 
 Când călcâiul se ridică, vârful rămâne pe sol în punctul $\mathbf{v}$, iar glezna se calculează invers:
-$`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în stările 1 și 4).
+$`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în stările 3 și 6, la desprinderea piciorului din spate).
 
 ## 3.6 Trunchiul, capul și brațele (`body_points`)
 

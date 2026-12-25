@@ -30,12 +30,12 @@ from kinematics import EPS_SING                  # noqa: E402
 OUT = os.path.join(ROOT, "docs", "img")
 TITLES = {
     0: "Starea 0: stă în picioare",
-    1: "Starea 1: se ridică piciorul drept",
-    2: "Starea 2: înclinare înainte, piciorul drept în balans",
-    3: "Starea 3: piciorul drept aterizează",
-    4: "Starea 4: se ridică piciorul stâng",
-    5: "Starea 5: înclinare înainte, piciorul stâng în balans",
-    6: "Starea 6: piciorul stâng aterizează",
+    1: "Starea 1: ridicarea piciorului drept",
+    2: "Starea 2: înclinare înainte, revenirea pe sol a piciorului drept",
+    3: "Starea 3: îndreptarea piciorului drept, piciorul stâng pornește înainte",
+    4: "Starea 4: ridicarea piciorului stâng",
+    5: "Starea 5: înclinare înainte, revenirea pe sol a piciorului stâng",
+    6: "Starea 6: îndreptarea piciorului stâng, piciorul drept pornește înainte",
 }
 
 
