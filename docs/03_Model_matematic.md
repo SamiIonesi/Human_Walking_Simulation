@@ -124,11 +124,13 @@ adusă pe cercul de rază $`0{,}9995\,(u+L)`$, în aceeași direcție.
    - $\Delta\theta = \Delta\zeta / 2$, ca glezna să rămână sub șold;
    - apoi piciorul se rotește spre țintă cu diferența dintre direcția țintei și direcția gleznei.
 3. **Altfel:** se rezolvă sistemul liniar
+
    ```math
-J \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = \mathbf{e}
+   J \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = \mathbf{e}
    \quad\Longleftrightarrow\quad
    \begin{bmatrix}\Delta\theta\\ \Delta\zeta\end{bmatrix} = J^{-1}\mathbf{e}
-```
+   ```
+
    Dacă $\sqrt{\Delta\theta^2 + \Delta\zeta^2} > 0{,}15$ rad, corecția se micșorează la 0,15 rad.
    Apoi $\theta \leftarrow \theta + \Delta\theta$ și $\zeta \leftarrow \max(\zeta + \Delta\zeta,\ 0)$.
 
