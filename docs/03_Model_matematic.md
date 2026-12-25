@@ -7,7 +7,7 @@ Acest document descrie matematica unui picior (`kinematics.py`) și geometria t�
 
 Schema de mai jos adună într-un singur loc toate variabilele modelului: corpul întreg în coordonatele
 lumii (A), un picior față de șold (B), lista variabilelor (C) și ordinea calculelor la fiecare cadru (D).
-Valorile din ea sunt calculate de cod.
+Valorile numerice pentru fiecare stare sunt în [documentul 4](04_Stari_0-6.md).
 
 ![Schema variabilelor modelului](img/schema_variabile.png)
 
