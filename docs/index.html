@@ -48,7 +48,7 @@ label.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-wei
 <header class="band"><div class="wrap">
 <h1>Exploratorul mersului</h1>
 <div class="top" style="margin-top:16px">
-<div class="stage"><svg id="scene" viewBox="0 0 640 420" role="img" aria-label="Omulețul în cadrul curent"></svg></div>
+<div class="stage"><svg id="scene" viewBox="0 0 640 470" role="img" aria-label="Omulețul în cadrul curent"></svg></div>
 <div class="now">
 <div class="big" id="stName"></div>
 <div id="stDesc"></div>
@@ -69,7 +69,7 @@ label.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-wei
 <button class="pri" id="play">▶ Pornește</button>
 <button id="prev" aria-label="Cadrul anterior">◀ cadru</button><button id="next" aria-label="Cadrul următor">cadru ▶</button>
 <select id="spd" aria-label="Viteza"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option></select>
-<label class="tg"><input type="checkbox" id="cons" checked> construcțiile</label>
+<select id="cons" aria-label="Ce se desenează peste omuleț"><option value="all" selected>toate variabilele</option><option value="base">doar pendulul și ținta</option><option value="none">fără construcții</option></select>
 </div>
 </div></header>
 
@@ -211,26 +211,45 @@ for (let k = 1; k <= N; k++) if (k === N || F[k].s !== F[st0].s) { segs.push([st
 $('tl').innerHTML = segs.map(([a, n, s]) => `<div style="width:${100 * n / N}%;background:${SCOL[s]}">${n > 4 ? s : ''}</div>`).join('') + '<span class="cur" id="tlc"></span>';
 
 /* ---- scene ---- */
-const W = 640, H = 420, SC = H / 2.2, Y0 = 0.2;
+const W = 640, H = 470, SC = H / 2.2, Y0 = 0.33;
 let cur = 0, playing = false, last = 0, acc = 0;
 function drawScene(k) {
   const fr = F[k], cx = fr.cam, X = x => W / 2 + (x - cx) * SC, Y = y => H - (y + Y0) * SC;
   const ln = (names, col, w, extra = '') => `<polyline points="${names.map(n => X(fr[n][0]) + ',' + Y(fr[n][1])).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  // arc around (px,py) in pixels; angles from vertical (down if dn, up otherwise), positive = forward
+  const pnt = (px, py, r, a, dn) => [px + r * Math.sin(a), dn ? py + r * Math.cos(a) : py - r * Math.cos(a)];
+  const arc = (px, py, r, a1, a2, col, dn) => { let d = ''; for (let j = 0; j <= 16; j++) { const q = pnt(px, py, r, a1 + (a2 - a1) * j / 16, dn); d += (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>`; };
+  const lab = (x, y, t, col, anchor = 'middle', fs = 14) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" font-weight="700" text-anchor="${anchor}" style="fill:${col};paint-order:stroke;stroke:light-dark(#eaf1f9,#162029);stroke-width:4px">${t}</text>`;
   let s = `<rect x="0" y="${Y(0)}" width="${W}" height="${H - Y(0)}" style="fill:light-dark(#d9cfbf,#3a3127)"/>`;
   s += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="#8a7f70" stroke-width="2"/>`;
-  for (let g = Math.floor((cx - 2) * 2) / 2; g < cx + 2; g += 0.5) s += `<line x1="${X(g)}" y1="${Y(0)}" x2="${X(g) - 8}" y2="${Y(0) + 14}" stroke="#a89c8c"/><text x="${X(g)}" y="${Y(0) + 30}" font-size="11" text-anchor="middle" style="fill:var(--mut)">${f(g, 1)} m</text>`;
-  const info = fr.i, cons = $('cons').checked;
-  if (cons && info.kind !== 'stand') {
-    const piv = [info.a, ha], am = C.alpha_m;
+  for (let g = Math.floor((cx - 2) * 2) / 2; g < cx + 2; g += 0.5) s += `<line x1="${X(g)}" y1="${Y(0)}" x2="${X(g) - 8}" y2="${Y(0) + 12}" stroke="#a89c8c"/><text x="${X(g)}" y="${H - 5}" font-size="11" text-anchor="middle" style="fill:var(--mut)">${f(g, 1)} m</text>`;
+  const info = fr.i, mode = $('cons').value, all = mode === 'all';
+  let over = '';
+  if (mode !== 'none' && info.kind !== 'stand') {
+    const piv = [info.a, ha], am = C.alpha_m, PX = X(piv[0]), PY = Y(piv[1]);
     let d = ''; for (let j = 0; j <= 40; j++) { const t = -am + 2 * am * j / 40; d += (j ? 'L' : 'M') + X(piv[0] + info.r * Math.sin(t)) + ' ' + Y(piv[1] + info.r * Math.cos(t)); }
     s += `<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="3 5"/>`;
-    s += `<line x1="${X(piv[0])}" y1="${Y(piv[1])}" x2="${X(fr.hip[0])}" y2="${Y(fr.hip[1])}" stroke="var(--acc)" stroke-dasharray="6 5"/>`;
-    s += `<line x1="${X(piv[0])}" y1="${Y(piv[1])}" x2="${X(piv[0])}" y2="${Y(piv[1] + 0.45)}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
-    s += `<text x="${X(piv[0]) + (info.alpha >= 0 ? 6 : -40)}" y="${Y(piv[1] + 0.3)}" font-size="15" font-weight="700" style="fill:var(--acc)">α=${f(info.alpha / D, 1)}°</text>`;
-    s += `<rect x="${X(piv[0]) - 6}" y="${Y(piv[1]) - 6}" width="12" height="12" style="fill:var(--acc)"/>`;
+    s += `<line x1="${PX}" y1="${PY}" x2="${X(fr.hip[0])}" y2="${Y(fr.hip[1])}" stroke="var(--acc)" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${PX}" y1="${PY}" x2="${PX}" y2="${Y(piv[1] + 0.5)}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+    s += arc(PX, PY, 0.24 * SC, 0, info.alpha, 'var(--acc)', false);
+    const qa = pnt(PX, PY, 0.24 * SC + 14, info.alpha / 2, false);
+    over += lab(qa[0] + (info.alpha >= 0 ? 10 : -10), qa[1], `α = ${f(info.alpha / D, 1)}°`, 'var(--acc)', info.alpha >= 0 ? 'start' : 'end');
+    s += `<rect x="${PX - 6}" y="${PY - 6}" width="12" height="12" style="fill:var(--acc)"/>`;
     const tx = X(info.target), ty = Y(ha);
     s += `<path d="M${tx - 8} ${ty - 8}L${tx + 8} ${ty + 8}M${tx + 8} ${ty - 8}L${tx - 8} ${ty + 8}" stroke="#e67e22" stroke-width="3.5" stroke-linecap="round"/>`;
     s += `<circle cx="${X(info.dorit[0])}" cy="${Y(info.dorit[1])}" r="9" fill="none" stroke="#e67e22" stroke-width="2"/>`;
+    if (all) {
+      const mr = [0.62 * fr.hip[0] + 0.38 * piv[0], 0.62 * fr.hip[1] + 0.38 * piv[1]];
+      over += lab(X(mr[0]) + (info.alpha >= 0 ? -12 : 12), Y(mr[1]), 'R', 'var(--acc)', info.alpha >= 0 ? 'end' : 'start');
+      const gy = Y(0) + 32;
+      if (Math.abs(info.target - info.a) > 0.05) {
+        s += `<line x1="${PX}" y1="${gy}" x2="${tx}" y2="${gy}" stroke="#e67e22" stroke-width="1.5"/><line x1="${PX}" y1="${gy - 6}" x2="${PX}" y2="${gy + 6}" stroke="#e67e22" stroke-width="1.5"/><line x1="${tx}" y1="${gy - 6}" x2="${tx}" y2="${gy + 6}" stroke="#e67e22" stroke-width="1.5"/>`;
+        over += lab((PX + tx) / 2, gy + 17, `S = ${f(Math.abs(info.target - info.a), 2)} m`, '#d9730d', 'middle', 13);
+      }
+      over += lab(PX, Y(0) + 19, `a = ${f(info.a, 2)}`, 'var(--acc)', 'middle', 13);
+      const fb = fr['heel' + info.sw], ft = fr['toe' + info.sw];
+      if (Math.abs(info.beta) > 2 * D) over += lab((fb[0] + ft[0]) / 2 > cx ? X(ft[0]) + 10 : X(fb[0]) - 10, Y(Math.min(fb[1], ft[1])) + 4, `β = ${f(info.beta / D, 1)}°`, '#23874f', (fb[0] + ft[0]) / 2 > cx ? 'start' : 'end', 13);
+    }
   }
   s += ln(['hip', 'kneeL', 'ankL'], 'var(--L)', 8) + ln(['ankL', 'heelL', 'toeL', 'ankL'], 'var(--L)', 5) + ln(['shoulder', 'elbL', 'handL'], 'var(--L)', 7);
   s += ln(['hip', 'shoulder'], 'var(--body)', 15) + ln(['shoulder', 'head'], 'var(--skin)', 8);
@@ -238,6 +257,25 @@ function drawScene(k) {
   s += `<circle cx="${X(fr.head[0] + 0.05)}" cy="${Y(fr.head[1] + 0.02)}" r="3" fill="var(--body)"/>`;
   s += ln(['hip', 'kneeR', 'ankR'], 'var(--R)', 9) + ln(['ankR', 'heelR', 'toeR', 'ankR'], 'var(--R)', 6) + ln(['shoulder', 'elbR', 'handR'], 'var(--R)', 8);
   for (const n of ['hip', 'kneeR', 'ankR', 'kneeL', 'ankL']) s += `<circle cx="${X(fr[n][0])}" cy="${Y(fr[n][1])}" r="5" fill="var(--bg)" stroke="var(--body)" stroke-width="2"/>`;
+  if (all) {
+    const HX = X(fr.hip[0]), HY = Y(fr.hip[1]);
+    s += `<line x1="${HX}" y1="${HY}" x2="${HX}" y2="${HY + 0.3 * SC}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+    for (const sd of ['R', 'L']) {
+      const th = fr['th' + sd], ze = fr['ze' + sd], col = sd === 'R' ? 'var(--R)' : 'light-dark(#6b7480,#b7bec7)';
+      const rT = (sd === 'R' ? 0.2 : 0.14) * SC;
+      s += arc(HX, HY, rT, 0, th, col, true);
+      const q = pnt(HX, HY, rT + 4, th / 2, true), rs = sd === 'R' ? fr.thR >= fr.thL : fr.thL > fr.thR;
+      over += lab(q[0] + (rs ? 14 : -14), q[1] + (sd === 'R' ? 2 : 16), `θ${sd} = ${f(th / D, 1)}°`, col, rs ? 'start' : 'end', 13);
+      const KX = X(fr['knee' + sd][0]), KY = Y(fr['knee' + sd][1]), rZ = 0.1 * SC;
+      if (ze > 3 * D) {
+        s += `<line x1="${KX}" y1="${KY}" x2="${KX + 0.16 * SC * Math.sin(th)}" y2="${KY + 0.16 * SC * Math.cos(th)}" stroke="${col}" stroke-dasharray="3 3"/>`;
+        s += arc(KX, KY, rZ, th - ze, th, col, true);
+      }
+      const front = sd === 'R' ? fr.kneeR[0] >= fr.kneeL[0] : fr.kneeL[0] > fr.kneeR[0];
+      over += lab(KX + (front ? 14 : -14), KY - 6, `ζ${sd} = ${f(ze / D, 1)}°`, col, front ? 'start' : 'end', 13);
+    }
+  }
+  s += over;
   s += `<text x="12" y="24" font-size="15" font-weight="600" style="fill:var(--ink)">t = ${f(fr.t, 2)} s</text>`;
   $('scene').innerHTML = s;
 }
