@@ -1,5 +1,7 @@
 # Simulator de mers uman
 
+<div align="justify">
+
 Aplicație Python care simulează și animă mersul uman pe baza unui model biomecanic: cinematică, control pe stări și dinamica unui pendul inversat.
 
 ![Animația mersului](docs/img/demo.gif)
@@ -96,3 +98,5 @@ python tools/genereaza_figuri.py
 
 GitHub Pages este gratuit pentru repository-urile publice. Local, exploratorul se deschide direct,
 cu dublu-clic pe `docs/index.html`.
+
+</div>

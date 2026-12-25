@@ -1,5 +1,7 @@
 # 4. Stările 0-6: calculele pas cu pas
 
+<div align="justify">
+
 [← Modelul matematic](03_Model_matematic.md) · [Următorul: Muzica și sincronizarea →](05_Muzica_si_sincronizare.md)
 
 Toate numerele din acest document sunt calculate de cod (`gait.py`) cu valorile implicite ale aplicației:
@@ -288,3 +290,5 @@ constantă (aproximativ 1,0 m/s), deși șoldul accelerează și încetinește l
   față); la primul pas ajunge până la 42°.
 
 [← Modelul matematic](03_Model_matematic.md) · [Următorul: Muzica și sincronizarea →](05_Muzica_si_sincronizare.md)
+
+</div>

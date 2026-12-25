@@ -1,5 +1,7 @@
 # 2. Structura codului
 
+<div align="justify">
+
 [← Obiectivul](01_Obiectiv.md) · [Următorul: Modelul matematic →](03_Model_matematic.md)
 
 ## Ideea principală
@@ -100,3 +102,5 @@ Detalii în [documentul 5](05_Muzica_si_sincronizare.md).
 | `save_gif()` | Desenează cadrele fără fereastră și le salvează în `exports/` |
 
 [← Obiectivul](01_Obiectiv.md) · [Următorul: Modelul matematic →](03_Model_matematic.md)
+
+</div>

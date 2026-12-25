@@ -1,5 +1,7 @@
 # 1. Obiectivul proiectului
 
+<div align="justify">
+
 [← Înapoi la README](../README.md) · [Următorul: Structura codului →](02_Structura_cod.md)
 
 ## Scopul proiectului
@@ -63,3 +65,5 @@ Elementele matematice folosite sunt:
 | Exploratorul interactiv cu toate calculele | [docs/index.html](index.html) |
 
 [← Înapoi la README](../README.md) · [Următorul: Structura codului →](02_Structura_cod.md)
+
+</div>

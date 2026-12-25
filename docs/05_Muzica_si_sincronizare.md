@@ -1,5 +1,7 @@
 # 5. Muzica și sincronizarea
 
+<div align="justify">
+
 [← Stările 0-6](04_Stari_0-6.md) · [Exploratorul interactiv →](index.html)
 
 ## 5.1 Ideea
@@ -47,3 +49,5 @@ Fără pygame, pe Windows sunetul se redă prin `winsound`, iar animația merge 
 de desenat, se sare la cadrul corect, deci întârzierile nu se acumulează.
 
 [← Stările 0-6](04_Stari_0-6.md) · [Exploratorul interactiv →](index.html)
+
+</div>

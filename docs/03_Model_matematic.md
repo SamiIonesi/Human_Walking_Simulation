@@ -1,5 +1,7 @@
 # 3. Modelul matematic
 
+<div align="justify">
+
 [← Structura codului](02_Structura_cod.md) · [Următorul: Stările 0-6 →](04_Stari_0-6.md)
 
 Acest document descrie matematica unui picior (`kinematics.py`) și geometria tălpii și a corpului
@@ -168,3 +170,5 @@ $`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în st�
 | Mâna | $`\text{cot} + l_{antebraț}\,(\sin\phi,\ -\cos\phi)`$, cu $\phi = \psi + 18° + 0{,}6\max(\psi, 0)$ și $l_{antebraț} = 0{,}27$ m |
 
 [← Structura codului](02_Structura_cod.md) · [Următorul: Stările 0-6 →](04_Stari_0-6.md)
+
+</div>
