@@ -10,7 +10,7 @@ Scopul este **animarea mersului uman pe o suprafață plană**, folosind în pri
 invers** și câteva calcule de dinamică. Mersul este împărțit în stări:
 
 | Stare | Descriere |
-|---|---|
+|:---|:---|
 | 0 | Stă pe ambele picioare |
 | 1 | Ridicarea piciorului drept |
 | 2 | Înclinare către înainte; revenirea pe sol a piciorului drept |
@@ -57,7 +57,7 @@ Elementele matematice folosite sunt:
 ## Funcții suplimentare
 
 | Element | Unde |
-|---|---|
+|:---|:---|
 | Ritm sincronizat cu pașii (1 bătaie = 1 pas) | `music.py`, [document 5](05_Muzica_si_sincronizare.md) |
 | Fotografie de fundal cu efect de adâncime (parallax) | `scene.py` |
 | Grafice în timp real: θ, ζ, det J, stările | `scene.py` |

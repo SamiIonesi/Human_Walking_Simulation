@@ -23,7 +23,7 @@ Documentele se citesc în ordine; fiecare se bazează pe cel anterior. Pentru o 
 și ordinea calculelor.
 
 | # | Document | Conținut |
-|---|---|---|
+|:---|:---|:---|
 | 1 | [Obiectivul proiectului](docs/01_Obiectiv.md) | Scopul proiectului, ce face aplicația, ipotezele de modelare |
 | 2 | [Structura codului](docs/02_Structura_cod.md) | Fiecare fișier, funcțiile lui și cum circulă datele |
 | 3 | [Modelul matematic](docs/03_Model_matematic.md) | Modelul piciorului, cinematica directă, Jacobianul, cinematica inversă, singularitatea |

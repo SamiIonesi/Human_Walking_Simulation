@@ -27,7 +27,7 @@ cadrele, cu aceleași calcule pentru oricare moment.
 Se calculează o singură dată, la începutul funcției `build_gait()`:
 
 | Mărime | Formula | Valoare |
-|---|---|---|
+|:---|:---|:---|
 | Durata unui pas (= o bătaie) | $T = 60 / \text{bpm}$ | 0,600 s |
 | Lungimea pasului | $S$ (distanța dintre glezne la contactul călcâiului) | 0,600 m |
 | Distanța șold-gleznă a piciorului de sprijin (genunchi îndoit 14°) | $R = \sqrt{u^2 + L^2 + 2uL\cos 14°}$ | 0,8734 m |
@@ -50,7 +50,7 @@ Mersul este o listă de segmente, **fiecare lung de exact o bătaie** $T$:
 Fiecare pas este împărțit, după progresul $\tau \in [0, 1)$, în trei stări:
 
 | Progresul pasului $\tau$ | Piciorul drept în balans | Piciorul stâng în balans |
-|---|---|---|
+|:---|:---|:---|
 | $0 \le \tau < 0{,}18$ | Starea 1 | Starea 4 |
 | $0{,}18 \le \tau < 0{,}8$ | Starea 2 | Starea 5 |
 | $0{,}8 \le \tau < 1$ | Starea 3 | Starea 6 |
@@ -78,7 +78,7 @@ Cinematica inversă o aduce întâi pe cercul de atingere $`0{,}9995\,(u+L)`$ (P
 îndoaie genunchiul cât să scurteze piciorul exact atât:
 
 | Mărime | Valoare |
-|---|---|
+|:---|:---|
 | $\zeta$ | 2,86° |
 | $\theta = \zeta/2$ | 1,40° |
 | $\det J = uL\sin\zeta$ | 0,0097 m² |
@@ -121,7 +121,7 @@ Funcția `pendulum_alpha()` caută prin **bisecție** (50 de iterații) valoarea
 pendulul ajunge de la $-\alpha_m$ la $+\alpha_m$ în exact $T = 0{,}6$ s. Rezultatul:
 
 | Mărime | Valoare |
-|---|---|
+|:---|:---|
 | $\omega_0$ (la contactul călcâiului) | 1,538 rad/s |
 | $\omega$ în vârf ($\alpha = 0$) | 0,999 rad/s |
 | Înălțimea șoldului la contactul călcâiului, $h_a + R\cos\alpha_m$ | 0,900 m |
@@ -158,7 +158,7 @@ Funcția „smooth” pornește și se oprește lin (viteză și accelerație ze
 **Exemplu: cadrul 93** ($t$ = 1,86 s, $\tau$ = 0,10):
 
 | Pas | Calcul | Rezultat |
-|---|---|---|
+|:---|:---|:---|
 | Unghiul pendulului | integrarea numerică | $\alpha = -15{,}2°$ |
 | Șoldul | $(1{,}2 + 0{,}8734\sin(-15{,}2°),\ 0{,}08 + 0{,}8734\cos(-15{,}2°))$ | (0,971; 0,923) m |
 | Unghiul tălpii | $25° \cdot \text{smooth}(0{,}10/0{,}18) = 25° \cdot 0{,}603$ | $\beta = 15{,}1°$ |
@@ -198,7 +198,7 @@ y = P_{1y} + (h_a - P_{1y})\cdot \text{smooth}(\sigma) + h\,\sin^{1{,}5}(\pi\sig
 **Exemplu: cadrul 105** ($t$ = 2,10 s, $\tau$ = 0,50), cu $\mathbf{P}_1$ = (0,648; 0,136) m:
 
 | Pas | Calcul | Rezultat |
-|---|---|---|
+|:---|:---|:---|
 | Pendulul în vârf | $\alpha = 0$ | șoldul la (1,200; 0,953) m |
 | Progresul arcului | $\sigma = (0{,}5 - 0{,}18)/0{,}82$ | 0,390 |
 | Factorii | hermite = 0,570; smooth = 0,301; ridicare = 0,064 m | |
@@ -227,7 +227,7 @@ x_{gleznă} = x_{șold} + \text{sign}(\Delta x)\sqrt{R_{sw}^2 - \Delta y^2}
 **Exemplu: cadrul 117** ($t$ = 2,34 s, $\tau$ = 0,90):
 
 | Pas | Calcul | Rezultat |
-|---|---|---|
+|:---|:---|:---|
 | Pendulul | | $\alpha = 15{,}2°$, șoldul la (1,429; 0,923) m |
 | Arcul | $\sigma$ = 0,878; hermite = 0,980 | glezna (1,777; 0,097) m |
 | Distanța șold-gleznă | 0,896 m > $R_{sw}$ = 0,879 m | **corecție necesară** |
@@ -245,7 +245,7 @@ Stările 4, 5 și 6 sunt **imaginile în oglindă** ale stărilor 1, 2 și 3: pi
 sprijin, iar stângul face pasul. Formulele sunt aceleași, cu indicii R și L schimbați între ei.
 
 | | Starea 4 | Starea 5 | Starea 6 |
-|---|---|---|---|
+|:---|:---|:---|:---|
 | Figura | ![Starea 4](img/stare_4.png) | ![Starea 5](img/stare_5.png) | ![Starea 6](img/stare_6.png) |
 | Cadrul (exemplu) | 63 ($\tau$ = 0,10) | 75 ($\tau$ = 0,50) | 87 ($\tau$ = 0,90) |
 | Sprijin / balans | dreptul / stângul | dreptul / stângul | dreptul / stângul |

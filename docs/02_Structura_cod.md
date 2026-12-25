@@ -24,7 +24,7 @@ flowchart TD
 ## Fișierele
 
 | Fișier | Rol | Depinde de |
-|---|---|---|
+|:---|:---|:---|
 | `kinematics.py` | Matematica unui picior: cinematica directă, Jacobianul, cinematica inversă | numpy |
 | `gait.py` | Construiește tot mersul: stările 0-6, pendulul inversat, tălpile, corpul | `kinematics.py` |
 | `scene.py` | Desenează omulețul, fundalul și graficele | `kinematics.py` (doar constanta ε) |
@@ -36,7 +36,7 @@ flowchart TD
 ## `kinematics.py`: cinematica piciorului
 
 | Funcție | Intrare | Ieșire | Ce face |
-|---|---|---|---|
+|:---|:---|:---|:---|
 | `fk_leg(θ, ζ, u, L)` | unghiurile | genunchiul, glezna | Cinematica directă |
 | `jacobian(θ, ζ, u, L)` | unghiurile | matricea J (2×2) | Derivatele poziției gleznei |
 | `det_jacobian(ζ, u, L)` | ζ | $u L \sin\zeta$ | Determinantul |
@@ -48,7 +48,7 @@ predeterminat), `MAX_STEP = 0.15` rad (corecția maximă). Detalii în [document
 ## `gait.py`: construcția mersului
 
 | Element | Ce face |
-|---|---|
+|:---|:---|
 | `GaitParams` | Parametrii: viteza (bpm), numărul de pași, lungimea pasului, u, L, dimensiunile corpului |
 | `STYLE` | Stilul mersului: ridicarea piciorului 7 cm, înclinarea trunchiului 5°, balansul brațelor 0,8, genunchiul de sprijin 14°, ridicarea călcâiului 25° |
 | `pendulum_alpha()` | Integrează pendulul inversat cu pas de 1 ms și găsește prin bisecție viteza inițială pentru care pasul durează exact o bătaie |
@@ -69,7 +69,7 @@ Rezultatul este un dicționar de tablouri numpy: pozițiile (`hip`, `kneeR`, `an
 ## `scene.py`: desenul
 
 | Metodă | Ce face |
-|---|---|
+|:---|:---|
 | `Scene(...)` | Creează zona de desen; cu graficele afișate, adaugă unghiurile, det J și bara stărilor |
 | `_build_main()` | Fundalul și elementele omulețului (linii pentru membre, cerc pentru cap) |
 | `_build_photo()` / `_paste_photo()` | Fotografia de fundal: pregătită o dată la mărimea ferestrei, apoi copiată direct la fiecare cadru |
@@ -82,7 +82,7 @@ Partea dreaptă a corpului este albastră și în față, partea stângă gri ș
 ## `music.py`: ritmul
 
 | Element | Ce face |
-|---|---|
+|:---|:---|
 | `synth_track(bpm, durata)` | Generează sunetul numeric: tobă și „tap” la fiecare pas, plus bas, acorduri și melodie |
 | `write_wav()` | Salvează sunetul ca fișier WAV în `music_cache/` |
 | `MusicPlayer` | Redă fișierul (pygame, sau winsound pe Windows) și raportează poziția muzicii |
@@ -92,7 +92,7 @@ Detalii în [documentul 5](05_Muzica_si_sincronizare.md).
 ## `main.py`: fereastra și bucla animației
 
 | Metodă | Ce face |
-|---|---|
+|:---|:---|
 | `_build_controls()` | Meniul din stânga: glisoarele, lista fundalurilor, casetele, butoanele |
 | `open_bg_list()` | Lista fundalurilor: „+ Adaugă fotografie...”, fotografiile cu ✕ pentru ștergere |
 | `preview()` | Calculează mersul și afișează primul cadru |

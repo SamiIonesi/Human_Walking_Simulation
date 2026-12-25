@@ -16,7 +16,7 @@ Sunetul nu vine dintr-un fișier audio; este calculat numeric, la 22 050 de eșa
 fiecare bătaie $k$, la momentul $`t_k = k\,T`$, se adună:
 
 | Instrument | Când | Cum se obține |
-|---|---|---|
+|:---|:---|:---|
 | Toba mare (kick) | la fiecare pas | sinusoidă cu frecvența care scade de la 220 Hz la 60 Hz, cu stingere exponențială |
 | „Tap”-ul pasului | la fiecare pas | clic scurt (zgomot derivat) + bufnitură de 180 Hz |
 | Bătaie din palme | timpii 2 și 4 ai fiecărei măsuri | zgomot cu stingere rapidă |

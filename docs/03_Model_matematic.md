@@ -16,7 +16,7 @@ Valorile numerice pentru fiecare stare sunt în [documentul 4](04_Stari_0-6.md).
 ## 3.1 Notații
 
 | Simbol | Semnificație | Unitate | Valoare implicită |
-|---|---|---|---|
+|:---|:---|:---|:---|
 | $u$ | lungimea coapsei (șold → genunchi) | m | 0,45 |
 | $L$ | lungimea gambei (genunchi → gleznă) | m | 0,43 |
 | $\theta$ | unghiul șoldului: unghiul coapsei față de verticală, pozitiv înainte | rad | |
@@ -45,7 +45,7 @@ x = u\sin\theta + L\sin(\theta-\zeta), \qquad y = -u\cos\theta - L\cos(\theta-\z
 **Exemplu** ($\theta = 20°$, $\zeta = 35°$, deci gamba la $\theta - \zeta = -15°$):
 
 | | Calcul | Rezultat |
-|---|---|---|
+|:---|:---|:---|
 | genunchi $x_k$ | $0{,}45 \cdot \sin 20°$ | 0,154 m |
 | genunchi $y_k$ | $-0{,}45 \cdot \cos 20°$ | −0,423 m |
 | gleznă $x$ | $0{,}154 + 0{,}43 \cdot \sin(-15°) = 0{,}154 - 0{,}111$ | 0,043 m |
@@ -161,7 +161,7 @@ $`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în st�
 ## 3.6 Trunchiul, capul și brațele (`body_points`)
 
 | Element | Formula |
-|---|---|
+|:---|:---|
 | Înclinarea trunchiului | $`\lambda = 5° + 0{,}6\,(y_{șold} - h_a - R)/R`$ (puțin mai mult când șoldul e sus) |
 | Umărul | $`\text{șold} + l_{trunchi}\,(\sin\lambda,\ \cos\lambda)`$, cu $l_{trunchi} = 0{,}52$ m |
 | Capul | $`\text{umăr} + (l_{gât} + r_{cap})\,(\sin 0{,}6\lambda,\ \cos 0{,}6\lambda)`$ |
