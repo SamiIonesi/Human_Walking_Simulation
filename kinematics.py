@@ -75,7 +75,7 @@ def ik_track(theta, zeta, target, u, L, max_iter=40, tol=1e-5):
             break
 
         if abs(np.sin(zeta)) < EPS_SING:
-            # --- zonă singulară: incremente predeterminate (cursul C3) ---
+            # --- zonă singulară: incremente predeterminate---
             guard = True
             dl = np.hypot(*p) - np.hypot(*target)      # > 0: piciorul e prea lung, îl îndoim
             if abs(dl) < 2e-4:

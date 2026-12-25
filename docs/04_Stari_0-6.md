@@ -143,26 +143,7 @@ Piciorul drept a terminat desprinderea (Starea 6), talpa lui părăsește solul,
 genunchiul îndoit.
 
 **Calculul gleznei drepte** ($0{,}18 \le \tau < 0{,}5$). Glezna pleacă din poziția de la sfârșitul
-desprinderii, $\mathbf{P}_1$, spre ținta $a + S = 1{,}8$ m, pe un arc. Cu progresul arcului
-$\sigma = (\tau - \tau_h)/(1 - \tau_h)$:
-
-```math
-x = P_{1x} + (x_{țintă} - P_{1x})\cdot \text{hermite}(\sigma,\ 1{,}6)
-```
-
-```math
-y = P_{1y} + (h_a - P_{1y})\cdot \text{smooth}(\sigma) + h\,\sin^{1{,}5}(\pi\sigma), \qquad h = 0{,}07\ \text{m}
-```
-
-```math
-\text{hermite}(s, v_0) = v_0\,(s^3 - 2s^2 + s) + (3s^2 - 2s^3), \qquad
-\beta = \beta_1\,\big(1 - \text{smooth}(\sigma)\big) - 12°\,\sin^2(\pi\sigma)\,\sigma
-```
-
-- `hermite` pornește cu panta 1,6 (piciorul are deja viteză după desprindere) și ajunge cu panta 0
-  (aterizare lină, în Starea 2).
-- Termenul $h\sin^{1{,}5}(\pi\sigma)$ ridică piciorul cu cel mult 7 cm la mijlocul arcului.
-- Talpa trece de la călcâiul ridicat ($\beta_1 = 24{,}9°$) la vârful ușor ridicat, apoi la talpa plată.
+desprinderii, $\mathbf{P}_1$, spre ținta $a + S = 1{,}8$ m, pe un arc.
 
 Același arc continuă în Starea 2; granița dintre cele două stări este momentul $\alpha = 0$.
 
@@ -176,12 +157,7 @@ arcului pendulului, cu glezna stângă drept pivot. Piciorul drept își continu
 
 Glezna dreaptă folosește aceleași formule ca în Starea 1 ($0{,}5 \le \tau < 1$), plus o **corecție de
 accesibilitate**: dacă glezna ar fi mai departe de șold decât $R_{sw}$, se mută pe orizontală până la
-distanța $R_{sw}$:
-
-```math
-\text{dacă } |\text{gleznă} - \text{șold}| > R_{sw}: \quad
-x_{gleznă} = x_{șold} + \text{sign}(\Delta x)\sqrt{R_{sw}^2 - \Delta y^2}
-```
+distanța $R_{sw}$.
 
 ## 4.7 Starea 3: îndreptarea piciorului drept, piciorul stâng pornește înainte
 
@@ -191,21 +167,6 @@ x_{gleznă} = x_{șold} + \text{sign}(\Delta x)\sqrt{R_{sw}^2 - \Delta y^2}
 piciorul de sprijin (glezna la $a = 0{,}6$ m în acest exemplu), iar șoldul pornește pe arcul pendulului
 din spate. Piciorul stâng, aflat în urmă (glezna la $b = 0$), **pornește înainte**: își ridică
 călcâiul, rotindu-se în jurul vârfului, care rămâne pe sol.
-
-**Calculul gleznei stângi** ($0 \le \tau < 0{,}18$):
-
-```math
-\beta = \beta_0 \cdot \text{smooth}\!\left(\frac{\tau}{\tau_h}\right), \qquad \beta_0 = 25°,
-\qquad \text{smooth}(s) = s^3(10 - 15s + 6s^2)
-```
-
-```math
-\mathbf{v} = (b + l_f,\ 0), \qquad \text{gleznă} = \mathbf{v} - R_{cw}(\beta)\begin{bmatrix} l_f\\ -h_a\end{bmatrix}
-```
-
-Funcția „smooth” pornește și se oprește lin (viteză și accelerație zero la capete). Dacă șoldul se
-îndepărtează prea repede și distanța șold-gleznă ar depăși $R_{sw}$, talpa se rotește suplimentar cu câte
-1° (până la cel mult 70°).
 
 ## 4.8 Stările 4-6: piciorul stâng
 
@@ -222,32 +183,7 @@ L schimbați între ei.
 Mersul este perfect simetric: în stările 4-6 apar aceleași valori ca în stările 1-3, cu picioarele
 inversate. Valorile pentru orice cadru se pot vedea în [exploratorul interactiv](index.html).
 
-## 4.9 Primul și ultimul pas
-
-**Primul pas** pornește din repaus (Starea 0), deci nu poate folosi pendulul cu viteza $\omega_0$. Se
-folosește o lege pătratică:
-
-```math
-\alpha = \alpha_m\,\tau^2, \qquad r = R + (R_s - R)\big(1 - \text{smooth}(\tau/0{,}4)\big)
-```
-
-Corpul pornește cu viteza zero și accelerează, iar picioarele trec de la drepte ($R_s$) la ușor îndoite
-($R$) în primele 40 % din pas. Piciorul drept face un pas de la 0 la $S$ = 0,6 m: Starea 1 pentru
-$\tau < 0{,}5$, apoi Starea 2.
-
-**Ultimul pas** aduce picioarele unul lângă altul:
-
-```math
-\alpha = -\alpha_m\,(1 - \tau)^2, \qquad r = R + (R_s - R)\,\text{smooth}\big((\tau - 0{,}55)/0{,}45\big)
-```
-
-Corpul încetinește până la oprire deasupra piciorului de sprijin, iar picioarele se întind la loc.
-Stările lui sunt cele ale piciorului care pășește (3, 4 și 5 dacă pășește stângul, ca la 8 pași). Urmează Starea 0 finală.
-
-**Camera** urmărește media poziției șoldului pe durata unui pas, ca imaginea să se miște cu viteză
-constantă (aproximativ 1,0 m/s), deși șoldul accelerează și încetinește la fiecare pas.
-
-## 4.10 Rezultatul: unghiurile în timp
+## 4.9 Rezultatul: unghiurile în timp
 
 ![Unghiurile articulațiilor](img/unghiuri.png)
 
