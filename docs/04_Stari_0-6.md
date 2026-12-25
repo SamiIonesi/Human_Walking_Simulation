@@ -83,16 +83,8 @@ muzicii.
 
 **Calcul:** ținta fiecărei glezne față de șold este $(0,\ -R_s)$, adică un picior complet întins.
 Cinematica inversă o aduce întâi pe cercul de atingere $`0{,}9995\,(u+L)`$ (Pasul A din 3.4), apoi
-îndoaie genunchiul cât să scurteze piciorul exact atât:
-
-| Mărime | Valoare |
-|:---|:---|
-| $\zeta$ | 2,86° |
-| $\theta = \zeta/2$ | 1,40° |
-| $\det J = uL\sin\zeta$ | 0,0097 m² |
-| metoda | **incremente predeterminate** ($\vert\sin\zeta\vert = 0{,}05 < 0{,}06$) |
-
-Aceasta este singularitatea modelului: piciorul aproape drept nu poate folosi $J^{-1}$.
+îndoaie genunchiul cât să scurteze piciorul exact atât. Genunchiul rămâne sub 3,4°, deci în zona
+singulară: piciorul aproape drept nu poate folosi $J^{-1}$, așa că se folosesc incremente predeterminate.
 
 ## 4.4 Șoldul: pendulul inversat (stările 1-6)
 
@@ -174,34 +166,6 @@ y = P_{1y} + (h_a - P_{1y})\cdot \text{smooth}(\sigma) + h\,\sin^{1{,}5}(\pi\sig
 
 Același arc continuă în Starea 2; granița dintre cele două stări este momentul $\alpha = 0$.
 
-**Exemplu: cadrul 100** ($t$ = 2,00 s, $\tau$ = 0,333), cu $\mathbf{P}_1$ = (0,648; 0,136) m:
-
-| Pas | Calcul | Rezultat |
-|:---|:---|:---|
-| Unghiul pendulului | integrarea numerică | $\alpha = -5{,}8°$ |
-| Șoldul | $(1{,}2 + 0{,}8734\sin(-5{,}8°),\ 0{,}08 + 0{,}8734\cos(-5{,}8°))$ | (1,112; 0,949) m |
-| Progresul arcului | $\sigma = (0{,}333 - 0{,}18)/0{,}82$ | 0,187 |
-| Factorii | hermite = 0,290; smooth = 0,048; ridicare = 0,029 m | |
-| Glezna dreaptă | $x = 0{,}648 + 1{,}152 \cdot 0{,}290$; $y = 0{,}136 - 0{,}056 \cdot 0{,}048 + 0{,}029$ | (0,981; 0,162) m |
-| Cinematica inversă, dreptul | ținta față de șold: (−0,131; −0,787) | $\theta_R = 15{,}0°$, $\zeta_R = 49{,}9°$, $\det J = 0{,}148$ |
-| Cinematica inversă, stângul | glezna fixă la (1,2; 0,08) | $\theta_L = 12{,}6°$, $\zeta_L = 14{,}0°$ |
-
-**Sfârșitul Stării 1: cadrul 105** ($t$ = 2,10 s, $\tau$ = 0,50). Pendulul este în vârf, piciorul stâng
-este vertical, iar coapsa dreaptă este aproape de unghiul ei maxim ($\theta_{max}$):
-
-| Pas | Calcul | Rezultat |
-|:---|:---|:---|
-| Pendulul în vârf | $\alpha = 0$ | șoldul la (1,200; 0,953) m |
-| Progresul arcului | $\sigma = (0{,}5 - 0{,}18)/0{,}82$ | 0,390 |
-| Factorii | hermite = 0,570; smooth = 0,301; ridicare = 0,064 m | |
-| Glezna dreaptă | $x = 0{,}648 + 1{,}152 \cdot 0{,}570$; $y = 0{,}136 - 0{,}056 \cdot 0{,}301 + 0{,}064$ | (1,305; 0,183) m |
-| Cinematica inversă, dreptul | ținta față de șold: (0,105; −0,770) | $\theta_R = 35{,}0°$, $\zeta_R = 55{,}8°$, $\det J = 0{,}160$ |
-| Verificare (cinematica directă) | genunchi $= 0{,}45(\sin 35°, -\cos 35°)$, gamba la $35{,}0° - 55{,}8° = -20{,}9°$ | glezna (0,105; −0,770) ✓ |
-| Cinematica inversă, stângul | | $\theta_L = 6{,}8°$, $\zeta_L = 14{,}0°$ |
-
-Genunchiul drept este aproape de flexia maximă (aproximativ 57°, atinsă puțin mai târziu), iar
-determinantul este aproape de valoarea maximă: piciorul este departe de singularitate.
-
 ## 4.6 Starea 2: înclinare înainte, revenirea pe sol a piciorului drept
 
 ![Starea 2](img/stare_2.png)
@@ -218,21 +182,6 @@ distanța $R_{sw}$:
 \text{dacă } |\text{gleznă} - \text{șold}| > R_{sw}: \quad
 x_{gleznă} = x_{șold} + \text{sign}(\Delta x)\sqrt{R_{sw}^2 - \Delta y^2}
 ```
-
-**Exemplu: cadrul 117** ($t$ = 2,34 s, $\tau$ = 0,90):
-
-| Pas | Calcul | Rezultat |
-|:---|:---|:---|
-| Pendulul | | $\alpha = 15{,}2°$, șoldul la (1,429; 0,923) m |
-| Arcul | $\sigma$ = 0,878; hermite = 0,980 | glezna (1,777; 0,097) m |
-| Distanța șold-gleznă | 0,896 m > $R_{sw}$ = 0,879 m | **corecție necesară** |
-| Glezna corectată | $1{,}429 + \sqrt{0{,}879^2 - 0{,}826^2}$ | (1,728; 0,097) m |
-| Cinematica inversă, dreptul | | $\theta_R = 22{,}9°$, $\zeta_R = 6{,}0°$, $\det J = 0{,}020$ |
-| Cinematica inversă, stângul | | $\theta_L = -8{,}3°$, $\zeta_L = 14{,}0°$ |
-
-Genunchiul drept ajunge la 6° (chiar deasupra zonei singulare de 3,4°). La $\tau = 1$, glezna dreaptă
-este la ținta (1,8; 0,08), la distanța $R$ de șold, deci $\zeta_R = 14°$: piciorul drept a revenit pe sol
-și devine piciorul de sprijin.
 
 ## 4.7 Starea 3: îndreptarea piciorului drept, piciorul stâng pornește înainte
 
@@ -258,18 +207,6 @@ Funcția „smooth” pornește și se oprește lin (viteză și accelerație ze
 îndepărtează prea repede și distanța șold-gleznă ar depăși $R_{sw}$, talpa se rotește suplimentar cu câte
 1° (până la cel mult 70°).
 
-**Exemplu: cadrul 63** ($t$ = 1,26 s, $\tau$ = 0,10):
-
-| Pas | Calcul | Rezultat |
-|:---|:---|:---|
-| Unghiul pendulului | integrarea numerică | $\alpha = -15{,}2°$ |
-| Șoldul | $(0{,}6 + 0{,}8734\sin(-15{,}2°),\ 0{,}08 + 0{,}8734\cos(-15{,}2°))$ | (0,371; 0,923) m |
-| Unghiul tălpii | $25° \cdot \text{smooth}(0{,}10/0{,}18) = 25° \cdot 0{,}603$ | $\beta = 15{,}1°$ |
-| Vârful | $(0 + 0{,}15,\ 0)$ | (0,150; 0) m |
-| Glezna stângă | $`\mathbf{v} - R_{cw}(15{,}1°)\,[0{,}15;\ -0{,}08]`$ | (0,026; 0,116) m |
-| Cinematica inversă, stângul | ținta față de șold: (−0,345; −0,807) | $\theta_L = -18{,}9°$, $\zeta_L = 8{,}7°$, $\det J = 0{,}029$ |
-| Cinematica inversă, dreptul | glezna fixă la (0,6; 0,08) | $\theta_R = 22{,}0°$, $\zeta_R = 14{,}0°$, $\det J = 0{,}047$ |
-
 ## 4.8 Stările 4-6: piciorul stâng
 
 Stările 4, 5 și 6 sunt **imaginile în oglindă** ale stărilor 1, 2 și 3: piciorul stâng se ridică și
@@ -280,13 +217,10 @@ L schimbați între ei.
 |:---|:---|:---|:---|
 | Figura | ![Starea 4](img/stare_4.png) | ![Starea 5](img/stare_5.png) | ![Starea 6](img/stare_6.png) |
 | Ce se întâmplă | ridicarea piciorului stâng | înclinare înainte, revenirea pe sol a piciorului stâng | îndreptarea piciorului stâng, dreptul pornește înainte |
-| Cadrul (exemplu) | 70 ($\tau$ = 0,33) | 87 ($\tau$ = 0,90) | 93 ($\tau$ = 0,10) |
 | Sprijin / în mișcare | dreptul / stângul | dreptul / stângul | stângul / dreptul |
-| $\alpha$ | −5,8° | 15,2° | −15,2° |
-| Piciorul în mișcare (θ, ζ) | (15,0°; 49,9°) | (22,9°; 6,0°) | (−18,9°; 8,7°) |
-| Piciorul de sprijin (θ, ζ) | (12,6°; 14,0°) | (−8,3°; 14,0°) | (22,0°; 14,0°) |
 
-Valorile sunt identice cu cele din stările 1-3: mersul este perfect simetric.
+Mersul este perfect simetric: în stările 4-6 apar aceleași valori ca în stările 1-3, cu picioarele
+inversate. Valorile pentru orice cadru se pot vedea în [exploratorul interactiv](index.html).
 
 ## 4.9 Primul și ultimul pas
 
