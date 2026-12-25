@@ -4,7 +4,7 @@
 
 [← Structura codului](02_Structura_cod.md) · [Următorul: Stările 0-6 →](04_Stari_0-6.md)
 
-Acest document descrie matematica unui picior (`kinematics.py`) și geometria tălpii și a corpului
+Acest document descrie matematica unui picior (`kinematics.py`) și geometria tălpii
 (`gait.py`). Toate calculele pentru stări din [documentul 4](04_Stari_0-6.md) folosesc aceste formule.
 
 Schema de mai jos adună într-un singur loc toate variabilele modelului: corpul întreg în coordonatele
@@ -159,17 +159,6 @@ R_{cw}(\beta) = \begin{bmatrix}\cos\beta & \sin\beta\\ -\sin\beta & \cos\beta\en
 
 Când călcâiul se ridică, vârful rămâne pe sol în punctul $\mathbf{v}$, iar glezna se calculează invers:
 $`\text{gleznă} = \mathbf{v} - R_{cw}(\beta)\,[l_f,\ -h_a]^T`$ (folosit în stările 3 și 6, la desprinderea piciorului din spate).
-
-## 3.6 Trunchiul, capul și brațele (`body_points`)
-
-| Element | Formula |
-|:---|:---|
-| Înclinarea trunchiului | $`\lambda = 5° + 0{,}6\,(y_{șold} - h_a - R)/R`$ (puțin mai mult când șoldul e sus) |
-| Umărul | $`\text{șold} + l_{trunchi}\,(\sin\lambda,\ \cos\lambda)`$, cu $l_{trunchi} = 0{,}52$ m |
-| Capul | $`\text{umăr} + (l_{gât} + r_{cap})\,(\sin 0{,}6\lambda,\ \cos 0{,}6\lambda)`$ |
-| Unghiul brațului | $`\psi = -0{,}8\,\theta_{același\ picior} + 0{,}5 \cdot 5°`$ (brațul se balansează opus piciorului) |
-| Cotul | $`\text{umăr} + l_{braț}\,(\sin\psi,\ -\cos\psi)`$, cu $l_{braț} = 0{,}30$ m |
-| Mâna | $`\text{cot} + l_{antebraț}\,(\sin\phi,\ -\cos\phi)`$, cu $\phi = \psi + 18° + 0{,}6\max(\psi, 0)$ și $l_{antebraț} = 0{,}27$ m |
 
 [← Structura codului](02_Structura_cod.md) · [Următorul: Stările 0-6 →](04_Stari_0-6.md)
 
