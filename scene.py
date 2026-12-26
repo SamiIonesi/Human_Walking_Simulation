@@ -29,10 +29,9 @@ class Scene:
             gs = GridSpec(3, 2, figure=fig, width_ratios=[1.9, 1], height_ratios=[1, 1, 0.12],
                           left=0.05, right=0.97, bottom=0.07, top=0.93, wspace=0.18, hspace=0.45)
             self.ax = fig.add_subplot(gs[0:2, 0])
-            self.ax_bar = fig.add_subplot(gs[2, 0])
+            self.ax_bar = fig.add_subplot(gs[2, :])         # bara stărilor, pe toată lățimea
             self.ax_ang = fig.add_subplot(gs[0, 1])
             self.ax_det = fig.add_subplot(gs[1, 1])
-            self.ax_info = fig.add_subplot(gs[2, 1])
         else:
             m = self.MARGIN                               # o margine albă îngustă în jurul animației
             self.ax = fig.add_axes([m, m * 1.6, 1 - 2 * m, 1 - 3.2 * m])
@@ -211,7 +210,7 @@ class Scene:
         ax.set_xlim(0, d["duration"])
         ax.set_ylim(0, 1)
         ax.set_yticks([])
-        ax.set_xlabel("timp [s]   (numerele = stările din C3, liniile albe = bătăile muzicii)", fontsize=8)
+        ax.set_xlabel("timp [s]", fontsize=8)
         ax.tick_params(labelsize=7)
         self.bar_cursor = ax.axvline(0, color="#c0392b", lw=2.5)
 
@@ -224,9 +223,10 @@ class Scene:
         a.plot(t, np.degrees(d["thR"]), color=NEAR, lw=1.6, label="șold θ (dreapta)")
         a.plot(t, np.degrees(d["zeR"]), color="#e67e22", lw=1.6, label="genunchi ζ (dreapta)")
         a.plot(t, np.degrees(d["thL"]), color=FAR, lw=1, ls="--", label="șold θ (stânga)")
+        a.plot(t, np.degrees(d["zeL"]), color="#f0b27a", lw=1, ls="--", label="genunchi ζ (stânga)")
         a.set_title("Unghiurile articulațiilor din cinematica inversă", fontsize=10)
         a.set_ylabel("grade", fontsize=8)
-        a.legend(fontsize=7, loc="upper right", ncol=3, frameon=False)
+        a.legend(fontsize=7, loc="upper right", ncol=2, frameon=False)
         a.grid(alpha=0.3)
         a.tick_params(labelsize=7)
         a.set_xlim(0, d["duration"])
@@ -249,12 +249,6 @@ class Scene:
         b.set_xlim(0, d["duration"])
         b.set_ylim(-0.01, uL * 1.15)
         self.det_cursor = b.axvline(0, color="#c0392b", lw=1.5)
-
-        c = self.ax_info
-        c.axis("off")
-        c.text(0, 0.5, f"u = {p.u:.2f} m   L = {p.L:.2f} m   pas = {d['S']:.2f} m\n"
-                       f"{p.bpm:.0f} pași/min   {p.n_steps} pași",
-               fontsize=8, va="center", family="monospace", color=BODY)
 
     # --------------------------------------------------------- actualizare
     def update(self, k):
