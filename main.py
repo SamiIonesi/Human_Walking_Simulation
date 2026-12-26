@@ -94,7 +94,7 @@ class App(tk.Tk):
         self.v_bg = tk.StringVar(value=photos[0] if photos else PLAIN)
 
         self._slider(panel, "Viteză (pași/min)", self.v_bpm, 60, 150, 1, "{:.0f}")
-        self._slider(panel, "Număr de pași", self.v_steps, 2, 30, 1, "{:.0f}")
+        self._slider(panel, "Număr de pași", self.v_steps, 2, 50, 1, "{:.0f}")
         self._slider(panel, "Lungimea pasului [m]", self.v_len, 0.30, 0.80, 0.01, "{:.2f}")
         self._slider(panel, "Coapsa u [m]", self.v_u, 0.35, 0.55, 0.01, "{:.2f}")
         self._slider(panel, "Gamba L [m]", self.v_L, 0.35, 0.55, 0.01, "{:.2f}")
